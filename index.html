@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayob Yantzen | Software Engineer Portfolio</title>
+<meta name="description" content="Portfolio of Ayob Yantzen, third-year Computer Science (RTIS) student at DigiPen Singapore. C++, networking, systems and real-time simulation.">
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--text:#e6edf3;--muted:#9aa7b4;--accent:#58d6a7;--accent2:#7aa2ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:0;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav strong{letter-spacing:.3px}
+.nav nav a{margin-left:18px;color:var(--muted);font-size:.95rem}
+.nav nav a:hover{color:var(--text);text-decoration:none}
+.hero{padding-top:84px;padding-bottom:56px}
+.eyebrow{font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:.9rem}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;margin:.35em 0}
+.lead{color:var(--muted);max-width:660px;font-size:1.1rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:600}
+.btn.primary{background:var(--accent);color:#08130f;border-color:var(--accent)}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:1.5rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:120px;background:linear-gradient(135deg,#1b2a3a,#14352c);display:flex;align-items:flex-end;padding:12px 16px;font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:.85rem}
+.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:1.15rem}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.links a.btn{padding:7px 14px;font-size:.9rem}
+details{color:var(--muted);font-size:.85rem}
+details summary{cursor:pointer}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;word-break:break-all;color:var(--text)}
+.note{background:#1a2230;border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--muted);font-size:.92rem;margin-top:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.cols h3{font-size:1rem;margin:0 0 8px;color:var(--accent)}
+.cols ul{list-style:none;margin:0;padding:0;color:var(--muted)}
+.cols li{padding:3px 0}
+.timeline li{margin-bottom:14px}
+.timeline b{color:var(--text)}
+footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+@media(max-width:560px){.nav nav a:nth-child(n+4){display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><strong>Ayob Yantzen</strong>
+<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="eyebrow">// software engineer · systems · networking</div>
+  <h1>I build fast, networked,<br>real-time software.</h1>
+  <p class="lead">I'm Ayob, a third-year Computer Science student at DigiPen Singapore (SIT) who enjoys the low-level side of software: C++, networking, performance and security. I've built a server-authoritative UDP simulation with voice chat, and a C++ AI backend for a Unity survival simulation. I'm looking for an Integrated Work Study Programme placement from May 2027.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See my projects</a>
+    <a class="btn" href="https://github.com/Aybss">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/ayob-yantzen">LinkedIn</a>
+  </div>
+</div>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Team and individual work from my degree. Windows builds can be downloaded; they are desktop applications and do not run in the browser.</p>
+  <div class="grid">
+
+    <article class="card">
+      <div class="thumb">C++ · Unity · P/Invoke</div>
+      <div class="body">
+        <h3>Project C.A.S.T.L.E.</h3>
+        <p>Survival simulation with decentralised, SLAM-style agents (team of 5, 2026).</p>
+        <ul>
+          <li>C++ native DLL backend called from Unity via P/Invoke</li>
+          <li>Weighted 8-directional A* and a GOAP planner</li>
+          <li>Shared fog-of-war memory merged with bitwise operations</li>
+          <li>Procedural maps using Prim's MST, Bresenham lines and BFS repair</li>
+        </ul>
+        <div class="tags"><span class="tag">C++</span><span class="tag">AI</span><span class="tag">Pathfinding</span><span class="tag">Unity</span></div>
+        <div class="links"><a class="btn" href="https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw">Demo files</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">C++ · UDP · Opus</div>
+      <div class="body">
+        <h3>TankNet</h3>
+        <p>Networked real-time multiplayer simulation (team of 3, 2025).</p>
+        <ul>
+          <li>Server-authoritative design over non-blocking UDP, up to 6 clients</li>
+          <li>Custom binary protocol, LAN discovery, 20 Hz state replication</li>
+          <li>VoIP with the Opus codec and a jitter buffer</li>
+          <li>Deterministic 60 Hz fixed-timestep server logic</li>
+        </ul>
+        <div class="tags"><span class="tag">Networking</span><span class="tag">UDP</span><span class="tag">C++</span></div>
+        <div class="links"><a class="btn" href="https://github.com/Aybss/csd2160-lan-game">Source on GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">Real-time · Windows build</div>
+      <div class="body">
+        <h3>Fool's Gambit</h3>
+        <p>Windows application with a downloadable installer (~223 MB).</p>
+        <!-- Add a 2-3 line description, your role and a screenshot or video here. -->
+        <div class="tags"><span class="tag">Windows</span><span class="tag">Real-time</span></div>
+        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer</a></div>
+        <details><summary>Verify the download (SHA-256)</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">GAM300 · Milestone 3 · Team 02</div>
+      <div class="body">
+        <h3>Spellwright</h3>
+        <p>Team project for GAM300 (Milestone 3, Team 02) with a downloadable installer (~58 MB).</p>
+        <!-- Add a 2-3 line description, your role and a screenshot or video here. -->
+        <div class="tags"><span class="tag">Windows</span><span class="tag">Team project</span></div>
+        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer</a></div>
+        <details><summary>Verify the download (SHA-256)</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="thumb">C · MPI / OpenMP · security</div>
+      <div class="body">
+        <h3>MP-ACHE</h3>
+        <p>Research extension on homomorphic encryption, exploring parallel processing with MPI or OpenMP.</p>
+        <div class="tags"><span class="tag">C</span><span class="tag">Parallelism</span><span class="tag">Cryptography</span></div>
+        <div class="links"><a class="btn" href="https://github.com/Aybss/MP-ACHE">Source on GitHub</a></div>
+      </div>
+    </article>
+
+  </div>
+  <div class="note"><b>Running the installers:</b> they are unsigned Windows installers, so Windows SmartScreen may warn you. You can compare the SHA-256 value on each card with the downloaded file (<code>certutil -hashfile file.exe SHA256</code>) before running it.</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">What I work with, from coursework and projects.</p>
+  <div class="cols">
+    <div><h3>Languages</h3><ul><li>C++ (C++17)</li><li>Python</li><li>C, C#</li><li>HLSL / GLSL, Lua</li></ul></div>
+    <div><h3>Networking</h3><ul><li>UDP and TCP</li><li>Custom binary protocols</li><li>State replication, jitter buffers</li><li>VoIP (Opus)</li></ul></div>
+    <div><h3>Systems</h3><ul><li>Multithreading</li><li>Profiling and optimisation</li><li>Operating systems, computer networks</li><li>CMake, Git</li></ul></div>
+    <div><h3>Simulation and graphics</h3><ul><li>A*, GOAP, path planning</li><li>OpenGL, ECS architecture</li><li>Collision and rigid-body physics</li><li>Unity</li></ul></div>
+    <div><h3>Security</h3><ul><li>Diploma in Cybersecurity and Digital Forensics</li><li>Vulnerability management reviews</li><li>Third-party risk reviews</li></ul></div>
+  </div>
+</div></section>
+
+<section id="background"><div class="wrap">
+  <h2>Background</h2>
+  <ul class="timeline" style="list-style:none;padding:0;margin:20px 0 0;color:var(--muted)">
+    <li><b>BSc Computer Science in Real-Time Interactive Simulation</b>, DigiPen Institute of Technology Singapore (SIT), Sep 2024 to present.</li>
+    <li><b>IT Audit Intern</b>, UOB Kay Hian, Sep 2021 to Feb 2022. Wrote up issues with risk ratings and recommendations, and followed up on remediation.</li>
+    <li><b>Diploma in Cybersecurity and Digital Forensics</b>, Temasek Polytechnic, 2019 to 2022.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>The best ways to reach me are <a href="https://www.linkedin.com/in/ayob-yantzen">LinkedIn</a> and <a href="https://github.com/Aybss">GitHub</a>.</p>
+  <p>&copy; 2026 Ayob Yantzen</p>
+</div></footer>
+</body>
+</html>
