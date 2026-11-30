@@ -500,7 +500,7 @@ if('IntersectionObserver' in window){
   }
   function start(){
     if(!ctx)setup();ctx.resume();playing=true;
-    master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.9,ctx.currentTime,1.2);
+    master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.675,ctx.currentTime,1.2);
     bar();timer=setInterval(bar,8000);
     btn.classList.add('on');btn.setAttribute('aria-pressed','true');btn.querySelector('.lbl').textContent='sound on';
   }
@@ -509,7 +509,21 @@ if('IntersectionObserver' in window){
     setTimeout(function(){if(!playing)ctx.suspend();},2500);
     btn.classList.remove('on');btn.setAttribute('aria-pressed','false');btn.querySelector('.lbl').textContent='sound off';
   }
-  btn.addEventListener('click',function(){playing?stop():start();});
+  /* on by default: browsers only allow sound after the visitor interacts, so it starts on their first click or key press */
+  var armed=true;
+  function ui(on){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');btn.querySelector('.lbl').textContent=on?'sound on':'sound off';}
+  ui(true);
+  function first(e){
+    if(!armed)return;armed=false;
+    ['pointerdown','keydown','touchend'].forEach(function(ev){removeEventListener(ev,first,true);});
+    if(e&&e.target&&e.target.closest&&e.target.closest('#snd'))return;
+    start();
+  }
+  ['pointerdown','keydown','touchend'].forEach(function(ev){addEventListener(ev,first,true);});
+  btn.addEventListener('click',function(){
+    if(armed){armed=false;ui(false);return;}
+    if(playing)stop();else if(btn.classList.contains('on')&&!playing){ui(false);}else start();
+  });
   document.addEventListener('visibilitychange',function(){if(!ctx)return;if(document.hidden)ctx.suspend();else if(playing)ctx.resume();});
 })();
 var hdr=document.querySelector('header.nav'),secs=['projects','skills','background'].map(function(id){return document.getElementById(id);}),navs=document.querySelectorAll('nav.main a');
