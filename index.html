@@ -243,7 +243,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <p class="desc">A first-person spell-building roguelike prototype made in Unity 6. Every run takes place in a newly generated, multi-floor dungeon.</p>
       <p class="role"><b>My role</b> Level generation programmer. I owned the generator that builds every dungeon, keeps it playable, and dresses it so it looks hand-made.</p>
       <ul class="pts"><li>Grid-based room placement with rotated prefabs, door-socket hallways and rule-placed special rooms</li><li>Multi-floor dungeons joined by planned ramps</li><li>Validation pass so every room and the boss are reachable, with connector rooms and seed retries</li></ul>
-      <details class="more"><summary>More details</summary><ul><li>Designer-safe settings for Max Rooms and Max Hallway Length, with safe minimums so the player and enemies always fit</li><li>Data-driven wall dressing that designers tune without code. It places props, tints, lights and decals, keeps doorways clear, and follows the level seed</li><li>Tiled hallway walls instead of one stretched piece, which fixed distorted textures in long corridors</li><li>Combat room gates that drop over doorways on entry and stay shut until every enemy is defeated</li><li>Special room contents rotate with their room, with hub spawn and return portals in every special room</li></ul></details>
+      <details class="more"><summary>How the level generation works</summary><ul><li><b>Seed and settings.</b> Each run starts from a seed, so the same seed always rebuilds the same dungeon. Designers set the room count, hallway length, chances for large rooms, corridors and extra loops, and enemy counts per floor</li><li><b>Room placement.</b> Rooms are hand-built prefabs placed and rotated on a grid, each with marked door sockets where connections can attach</li><li><b>Hallways.</b> Corridors are routed between door sockets to join the rooms, with optional extra loops so the layout is not a single straight line</li><li><b>Floors and ramps.</b> Larger dungeons stack up to five floors, with ramp cells reserved first and hallways routed around them so the floors connect</li><li><b>Special rooms.</b> The start room, shop, treasure room and boss room are placed by rules, such as keeping the boss a minimum distance from the start</li><li><b>Validation.</b> The generator checks that every room and the boss can be reached. It adds connector rooms where needed, and if a layout still fails it retries with a new seed</li><li><b>Theming and dressing.</b> Each quarter of a floor gets its own theme, and walls are dressed with props, lights and decals while doorways stay clear</li><li><b>Gameplay setup.</b> Enemies are spawned per room, combat rooms lock their gates until cleared, and portals link the special rooms back to the start hub</li></ul></details>
       <ul class="tags"><li>Unity 6</li><li>C#</li><li>Procedural generation</li><li>NavMesh</li><li>ScriptableObjects</li></ul>
       <div class="links"><a class="lnk" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer<span class="arr" aria-hidden="true"></span></a><details class="sha"><summary>SHA-256</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details></div>
     </div>
@@ -254,11 +254,11 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
     <div class="info">
       <div class="meta"><span class="num">02</span><span class="rule"></span><span>Team of 2</span><span class="dot"></span><span class="stat">Source on GitHub</span></div>
       <h3>Blast Arena</h3>
-      <p class="tagline">Secure real-time multiplayer over DDS</p>
-      <p class="desc">A real-time, distributed and secure Bomberman-style multiplayer simulation in C for the Low-Level Programming course. Builds on Linux (Ubuntu on WSL) and macOS.</p>
+      <p class="tagline">Secure real-time multiplayer over DDS (Data Distribution Service)</p>
+      <p class="desc">A real-time, distributed and secure Bomberman-style multiplayer simulation in C for the Low-Level Programming course. Builds on Linux (Ubuntu on Windows Subsystem for Linux) and macOS.</p>
       
-      <ul class="pts"><li>Authoritative server at 60 Hz with 30 Hz snapshots over DDS topics with tuned reliability QoS</li><li>Jitter-buffered interpolation with 0 freezes, versus 54 to 96 with arrival-time interpolation under 30 to 45 ms of jitter</li><li>DDS Security with certificate authentication, encrypted traffic and per-topic access control</li></ul>
-      <details class="more"><summary>More details</summary><ul><li>The server rejects inputs that try to control another player, and a one-time join code issues player certificates</li><li>Unit tests for the game rules and interpolation (116 checks)</li><li>AddressSanitizer, UBSan, Valgrind and perf results documented</li></ul></details>
+      <ul class="pts"><li>Authoritative server at 60 Hz with 30 Hz snapshots over DDS publish and subscribe topics, with tuned Quality of Service (QoS) reliability settings</li><li>Jitter-buffered interpolation with 0 freezes, versus 54 to 96 with arrival-time interpolation under 30 to 45 ms of jitter</li><li>DDS Security with certificate authentication, encrypted traffic and per-topic access control</li></ul>
+      <details class="more"><summary>More details</summary><ul><li>The server rejects inputs that try to control another player, and a one-time join code issues player certificates</li><li>Unit tests for the game rules and interpolation (116 checks)</li><li>Memory and correctness checks with AddressSanitizer, UndefinedBehaviorSanitizer (UBSan) and Valgrind, plus perf profiling, all documented</li></ul></details>
       <ul class="tags"><li>C</li><li>Cyclone DDS</li><li>DDS Security</li><li>OpenGL</li><li>Linux and WSL</li><li>CMake</li></ul>
       <div class="links"><a class="lnk" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Source<span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -272,7 +272,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <p class="tagline">Weapons that react with the world</p>
       <p class="desc">A Noita-inspired, physics-driven game built on our own custom engine, where weapons interact with the elements in the world, such as water combined with electricity.</p>
       <p class="role"><b>My role</b> Enemy AI, shaders and rendering. I built the enemy AI and wrote the shaders and rendering for the game.</p>
-      <ul class="pts"><li>Enemy AI built as an object-oriented class hierarchy, with enemy types inheriting shared behaviour from a base class</li><li>Line-of-sight checks so enemies only react to the player when they can see them</li><li>Shaders and rendering for the game&#x27;s visuals</li></ul>
+      <ul class="pts"><li>Enemy AI built with object-oriented programming (OOP) as a class hierarchy, with enemy types inheriting shared behaviour from a base class</li><li>Line-of-sight checks so enemies only react to the player when they can see them</li><li>Shaders and rendering for the game&#x27;s visuals</li></ul>
       
       <ul class="tags"><li>Custom engine</li><li>C++</li><li>Game AI</li><li>OOP</li><li>Shaders</li><li>Rendering</li></ul>
       <div class="links"><a class="lnk" href="downloads/Pistol%20Mayhem.zip">Download zip, 2 MB<span class="arr" aria-hidden="true"></span></a><details class="sha"><summary>SHA-256</summary><code>041717cef14c440ddce7b0323c918f53f8ee1611c78f5dae5251e578276b1c2b</code></details></div>
@@ -287,7 +287,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <p class="tagline">A tarot-styled 2D fighter</p>
       <p class="desc">A 2D fighting game with a hand-drawn, tarot-card style.</p>
       <p class="role"><b>My role</b> Rendering programmer. I built the game&#x27;s rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
-      <ul class="pts"><li>Rendering in C++ and OpenGL</li><li>Shaders written in GLSL</li><li>Visual effects built on the shader pipeline</li></ul>
+      <ul class="pts"><li>Rendering in C++ and OpenGL</li><li>Shaders written in GLSL (OpenGL Shading Language)</li><li>Visual effects (VFX) built on the shader pipeline</li></ul>
       
       <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li><li>Shaders</li><li>VFX</li></ul>
       <div class="links"><a class="lnk" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer<span class="arr" aria-hidden="true"></span></a><details class="sha"><summary>SHA-256</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details></div>
@@ -300,9 +300,9 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="meta"><span class="num">05</span><span class="rule"></span><span>Team of 3</span><span class="dot"></span><span class="stat">Source on GitHub</span></div>
       <h3>TankNet</h3>
       <p class="tagline">LAN tank battles with voice chat</p>
-      <p class="desc">A networked real-time multiplayer tank arena in C++17 and SFML, played over LAN with built-in voice chat.</p>
+      <p class="desc">A networked real-time multiplayer tank arena in C++17 and SFML (Simple and Fast Multimedia Library), played over a local area network (LAN) with built-in voice chat.</p>
       
-      <ul class="pts"><li>Server-authoritative design over non-blocking UDP, for up to 6 players</li><li>Custom binary protocol, LAN discovery and 20 Hz state replication on a 60 Hz fixed-timestep server</li><li>Voice chat with the Opus codec and a jitter buffer</li></ul>
+      <ul class="pts"><li>Server-authoritative design over non-blocking UDP (User Datagram Protocol), for up to 6 players</li><li>Custom binary protocol, LAN discovery and 20 Hz state replication on a 60 Hz fixed-timestep server</li><li>Voice chat with the Opus codec and a jitter buffer</li></ul>
       
       <ul class="tags"><li>C++17</li><li>SFML</li><li>UDP</li><li>Opus</li><li>Networking</li></ul>
       <div class="links"><a class="lnk" href="https://github.com/Aybss/csd2160-lan-game">Source<span class="arr" aria-hidden="true"></span></a></div>
@@ -317,8 +317,8 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <p class="tagline">Constrained Agents&#x27; Survival, Traversal, and Localized Engineering</p>
       <p class="desc">How do agents with different abilities work together toward one goal? Three agents, each seeing the world through its own impairment, survive in a generated forest maze and build a house together.</p>
       
-      <ul class="pts"><li>GOAP planner that runs A* over world states to chain actions, with goals ranked thirst, hunger, fatigue, deliver, gather, explore</li><li>SLAM sync where agents near each other merge their explored maps with a bitwise merge</li><li>GOAP and A* run in an unmanaged C++ backend that Unity calls into, keeping CPU cost low</li></ul>
-      <details class="more"><summary>More details</summary><ul><li>The visually impaired agent finds food by sound and only senses adjacent tiles</li><li>The hearing impaired agent maps the maze quickly by sight but cannot hear</li><li>The mobility impaired agent is the only one that can build, and tires twice as fast per tile</li><li>Each agent decides using only its own memory and fog of war, separate from the true world map</li><li>Terrain from Prim&#x27;s minimum spanning trees for rivers and paths, with a BFS flood fill that finds cut-off land and Bresenham bridges to reconnect it</li></ul></details>
+      <ul class="pts"><li>Goal-Oriented Action Planning (GOAP), where each agent chains small actions into a plan to reach a goal. The planner runs A* search over possible world states, with goals ranked thirst, hunger, fatigue, deliver, gather, explore</li><li>SLAM (Simultaneous Localization and Mapping) style sharing, where agents build their own maps as they explore and merge them with a bitwise merge when they meet</li><li>GOAP and A* pathfinding run in an unmanaged C++ backend that Unity calls into, keeping CPU cost low</li></ul>
+      <details class="more"><summary>More details</summary><ul><li>The visually impaired agent finds food by sound and only senses adjacent tiles</li><li>The hearing impaired agent maps the maze quickly by sight but cannot hear</li><li>The mobility impaired agent is the only one that can build, and tires twice as fast per tile</li><li>Each agent decides using only its own memory and fog of war, separate from the true world map</li><li>Terrain from Prim&#x27;s minimum spanning trees (MST) for rivers and paths, with a breadth-first search (BFS) flood fill that finds cut-off land and Bresenham line bridges to reconnect it</li></ul></details>
       <ul class="tags"><li>C++</li><li>Unity</li><li>AI</li><li>Pathfinding</li><li>GOAP</li></ul>
       <div class="links"><a class="lnk" href="https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw">Demo files<span class="arr" aria-hidden="true"></span></a></div>
     </div>
@@ -336,7 +336,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="term"><div class="bar"><span class="ttl">udp-transfer</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/udp-gbn.svg" alt="Go-Back-N sequence diagram with a lost packet, duplicate ACKs, a timeout and retransmission" loading="lazy" class="on"><img src="assets/udp-header.svg" alt="Packet header layout and session flow" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
       <h3>Reliable File Transfer over UDP</h3>
       <p class="tagline">Reliable delivery on an unreliable protocol</p>
-      <p class="desc">Clients browse files over TCP, then download them over UDP with Go-Back-N, cumulative ACKs and retransmission, a packed 25-byte header, and one socket serving many sessions.</p>
+      <p class="desc">Clients browse files over TCP (Transmission Control Protocol), then download them over UDP (User Datagram Protocol) made reliable with Go-Back-N, a sliding window that resends from the first lost packet. It uses cumulative acknowledgements (ACKs), a packed 25-byte header, and one socket serving many sessions.</p>
       <ul class="tags"><li>C++</li><li>Winsock2</li><li>TCP</li><li>UDP</li></ul>
       <div class="links"><a class="lnk" href="https://github.com/Aybss/udp-transfer">Source<span class="arr" aria-hidden="true"></span></a></div>
     </article>
@@ -344,7 +344,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="term"><div class="bar"><span class="ttl">deepfake-detector</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/deepfake-ui.jpg" alt="Deepfake Detector popup and overlay states" loading="lazy" class="on"><img src="assets/deepfake-flow.svg" alt="Deepfake Detector flow diagram" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
       <h3>Deepfake Detector</h3>
       <p class="tagline">Flags deepfakes while you browse</p>
-      <p class="desc">A Chrome extension that scans YouTube, Facebook and Twitter videos and shows a verdict overlay. Team of 4 at Temasek Polytechnic. I did the design, the UI and UX prototype, and the Deepware API integration.</p>
+      <p class="desc">A Chrome extension that scans YouTube, Facebook and Twitter videos and shows a verdict overlay. Team of 4 at Temasek Polytechnic. I did the design, the user interface (UI) and user experience (UX) prototype, and the Deepware API (Application Programming Interface) integration.</p>
       <ul class="tags"><li>JavaScript</li><li>Chrome Extensions</li><li>REST APIs</li></ul>
       <div class="links"></div>
     </article>
@@ -352,7 +352,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="term"><div class="bar"><span class="ttl">mp-ache</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/mpache-arch.svg" alt="MP-ACHE architecture diagram" loading="lazy" class="on"></div></div>
       <h3>MP-ACHE</h3>
       <p class="tagline">Compute on data you cannot read</p>
-      <p class="desc">MP-ACHE stands for Major Project, Arithmetic Circuit Homomorphic Encryption. A research extension that speeds up encrypted computing with parallel processing. 32, 64 and 128-bit encrypted computations parallelised with MPI, with OpenMP and MPI joined through Paramiko SSH. Team of 2.</p>
+      <p class="desc">MP-ACHE stands for Major Project, Arithmetic Circuit Homomorphic Encryption. A research extension that speeds up encrypted computing with parallel processing. 32, 64 and 128-bit encrypted computations parallelised with MPI (Message Passing Interface), with the OpenMP (Open Multi-Processing) and MPI versions joined through Paramiko SSH (Secure Shell). Team of 2.</p>
       <ul class="tags"><li>C</li><li>Python</li><li>MPI</li><li>OpenMP</li></ul>
       <div class="links"><a class="lnk" href="https://github.com/Aybss/MP-ACHE">Source<span class="arr" aria-hidden="true"></span></a></div>
     </article>
@@ -364,7 +364,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
   <div class="eyebrow"><b>cat</b> skills</div>
   <h2>What I work with.</h2>
   <p class="sub">From coursework and projects.</p>
-  <div class="cols"><div class="reveal"><h3>Languages</h3><ul><li>C++ (C++17)</li><li>C</li><li>Python</li><li>C#, HLSL, GLSL, Lua</li></ul></div><div class="reveal"><h3>Networking</h3><ul><li>UDP and TCP</li><li>Cyclone DDS, publish and subscribe, QoS</li><li>Custom binary protocols</li><li>State replication, jitter buffers, VoIP with Opus</li></ul></div><div class="reveal"><h3>Systems</h3><ul><li>Multithreading</li><li>Profiling with perf and optimisation</li><li>AddressSanitizer, UBSan, Valgrind</li><li>CMake, Git, Linux and WSL builds</li></ul></div><div class="reveal"><h3>Simulation and graphics</h3><ul><li>OpenGL and GLSL shaders</li><li>A*, GOAP, path planning</li><li>Procedural generation</li><li>Unity, ECS architecture</li></ul></div><div class="reveal"><h3>Security</h3><ul><li>DDS Security, certificates, access control</li><li>Diploma in Cybersecurity and Digital Forensics</li><li>Vulnerability management reviews</li><li>Third-party risk reviews</li></ul></div><div class="reveal"><h3>Data and machine learning</h3><ul><li>Python with Pandas</li><li>Machine learning, intro and intermediate</li><li>Deep learning and computer vision</li><li>Data visualisation and geospatial analysis</li><li><a class="inl" href="https://www.kaggle.com/ayobyantzen">Seven Kaggle Learn certificates</a></li></ul></div></div>
+  <div class="cols"><div class="reveal"><h3>Languages</h3><ul><li>C++ (C++17)</li><li>C</li><li>Python</li><li>C#, HLSL, GLSL, Lua</li></ul></div><div class="reveal"><h3>Networking</h3><ul><li>UDP and TCP</li><li>Cyclone DDS, publish and subscribe, QoS</li><li>Custom binary protocols</li><li>State replication, jitter buffers, voice over IP (VoIP) with Opus</li></ul></div><div class="reveal"><h3>Systems</h3><ul><li>Multithreading</li><li>Profiling with perf and optimisation</li><li>AddressSanitizer, UBSan, Valgrind</li><li>CMake, Git, Linux and Windows Subsystem for Linux (WSL) builds</li></ul></div><div class="reveal"><h3>Simulation and graphics</h3><ul><li>OpenGL and GLSL shaders</li><li>A*, GOAP, path planning</li><li>Procedural generation</li><li>Unity, ECS architecture</li></ul></div><div class="reveal"><h3>Security</h3><ul><li>DDS Security, certificates, access control</li><li>Diploma in Cybersecurity and Digital Forensics</li><li>Vulnerability management reviews</li><li>Third-party risk reviews</li></ul></div><div class="reveal"><h3>Data and machine learning</h3><ul><li>Python with Pandas</li><li>Machine learning, intro and intermediate</li><li>Deep learning and computer vision</li><li>Data visualisation and geospatial analysis</li><li><a class="inl" href="https://www.kaggle.com/ayobyantzen">Seven Kaggle Learn certificates</a></li></ul></div></div>
 </div></section>
 
 </main>
