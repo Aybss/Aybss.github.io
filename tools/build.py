@@ -166,8 +166,8 @@ skills=[("Languages",["C++ (C++17)","C","Python","C#, HLSL, GLSL, Lua"]),
 ("Systems",["Multithreading","Profiling with perf and optimisation","AddressSanitizer, UBSan, Valgrind","CMake, Git, Linux and WSL builds"]),
 ("Simulation and graphics",["OpenGL and GLSL shaders","A*, GOAP, path planning","Procedural generation","Unity, ECS architecture"]),
 ("Security",["DDS Security, certificates, access control","Diploma in Cybersecurity and Digital Forensics","Vulnerability management reviews","Third-party risk reviews"]),
-("Data and machine learning",["Python with Pandas","Machine learning, intro and intermediate","Deep learning and computer vision","Data visualisation and geospatial analysis","Seven Kaggle Learn certificates"])]
-sk="".join(f'<div class="reveal"><h3>{E(h)}</h3><ul>{"".join(f"<li>{E(i)}</li>" for i in items)}</ul></div>' for h,items in skills)
+("Data and machine learning",["Python with Pandas","Machine learning, intro and intermediate","Deep learning and computer vision","Data visualisation and geospatial analysis",'<a class="inl" href="https://www.kaggle.com/ayobyantzen">Seven Kaggle Learn certificates</a>'])]
+sk="".join(f'<div class="reveal"><h3>{E(h)}</h3><ul>{"".join(f"<li>{i if i.startswith(chr(60)) else E(i)}</li>" for i in items)}</ul></div>' for h,items in skills)
 
 page=open("tools/template.html").read()
 page=page.replace("{{ROWS}}",rows).replace("{{CARDS}}",cards).replace("{{HIST}}",hist).replace("{{SKILLS}}",sk)
