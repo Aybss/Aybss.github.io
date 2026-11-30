@@ -30,7 +30,7 @@ dict(slug="blast-arena",team="Team of 2",status="Source on GitHub",title="Blast 
        "Unit tests for the game rules and interpolation (116 checks)",
        "AddressSanitizer, UBSan, Valgrind and perf results documented"],
  tags=["C","Cyclone DDS","DDS Security","OpenGL","Linux and WSL","CMake"],
- imgs=[("bomberman.jpg","Blast Arena gameplay with four players, crates, bombs and power-ups"),("bomberman-round-over.jpg","Blast Arena round over screen")],
+ video=("blast-arena-reel.mp4","blast-arena-poster.jpg","Blast Arena recorded gameplay with four players, a round countdown, bombs and round wins"),
  links=[("Source","https://github.com/Aybss/csd3116-teamproject-bomberman",True)]),
 dict(slug="pistol-mayhem",team="Team of 4",status="Playable build",title="Pistol Mayhem",
  tagline="Weapons that react with the world",
