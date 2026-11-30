@@ -156,6 +156,7 @@ history=[
 ("Sep 2021 to Feb 2022","IT Audit Intern","UOB Kay Hian","Wrote up issues with risk ratings and recommendations, and followed up on remediation."),
 ("2019 to 2022","Diploma in Cybersecurity and Digital Forensics","Temasek Polytechnic",None),
 ("2017","Volunteer","Willing Hearts",None),
+("Jun 2016","Volunteer","St Luke's ElderCare, SLECAGE Programme","Spent time talking with elderly clients and helped prepare activities for them."),
 ]
 hist="".join(f'''
     <li class="reveal"><span class="when">{E(w)}</span><div><h3>{E(t)}</h3><p class="org">{E(o)}</p>{f"<p>{E(d)}</p>" if d else ""}</div></li>''' for w,t,o,d in history)
@@ -164,7 +165,8 @@ skills=[("Languages",["C++ (C++17)","C","Python","C#, HLSL, GLSL, Lua"]),
 ("Networking",["UDP and TCP","Cyclone DDS, publish and subscribe, QoS","Custom binary protocols","State replication, jitter buffers, VoIP with Opus"]),
 ("Systems",["Multithreading","Profiling with perf and optimisation","AddressSanitizer, UBSan, Valgrind","CMake, Git, Linux and WSL builds"]),
 ("Simulation and graphics",["OpenGL and GLSL shaders","A*, GOAP, path planning","Procedural generation","Unity, ECS architecture"]),
-("Security",["DDS Security, certificates, access control","Diploma in Cybersecurity and Digital Forensics","Vulnerability management reviews","Third-party risk reviews"])]
+("Security",["DDS Security, certificates, access control","Diploma in Cybersecurity and Digital Forensics","Vulnerability management reviews","Third-party risk reviews"]),
+("Data and machine learning",["Python with Pandas","Machine learning, intro and intermediate","Deep learning and computer vision","Data visualisation and geospatial analysis","Seven Kaggle Learn certificates"])]
 sk="".join(f'<div class="reveal"><h3>{E(h)}</h3><ul>{"".join(f"<li>{E(i)}</li>" for i in items)}</ul></div>' for h,items in skills)
 
 page=open("tools/template.html").read()
