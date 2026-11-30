@@ -90,6 +90,10 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
 .slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .slideshow img.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.slideshow img{transition:none}}
+.media.slideshow{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(5,8,12,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:3vh 3vw}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:.6rem;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -169,7 +173,7 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
     </article>
 
     <article class="card" id="tanknet">
-      <div class="media plain"><span class="ph">UDP</span><span class="badge">Networking</span></div>
+      <div class="media slideshow"><img src="assets/tanknet-arch.svg" alt="TankNet network architecture diagram: game server, four clients, input and state packets, voice relay and LAN discovery" loading="lazy" class="on"><span class="badge">Networking</span></div>
       <div class="body">
         <h3>TankNet</h3>
         <div class="meta">C++17 · SFML · UDP · Team of 3</div>
@@ -183,12 +187,12 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
 
 
     <article class="card" id="udp-transfer">
-      <div class="media plain"><span class="ph">GBN</span><span class="badge">Networking</span></div>
+      <div class="media slideshow"><img src="assets/udp-gbn.svg" alt="Go-Back-N sequence diagram with a lost packet, duplicate ACKs, a timeout and retransmission" loading="lazy" class="on"><img src="assets/udp-header.svg" alt="25-byte UDP packet header layout and the TCP then UDP session flow" loading="lazy"><span class="badge">Networking</span><span class="dots"><i></i><i></i></span></div>
       <div class="body">
         <h3>Reliable File Transfer over UDP</h3>
         <div class="meta">C++ · Winsock2 · TCP + UDP</div>
         <p>A client-server file transfer system: clients browse files over TCP, then download them over UDP with a reliability protocol built on top.</p>
-        <ul><li>Go-Back-N sliding window with cumulative ACKs, timeouts and retransmission</li><li>Custom 20-byte packet header in network byte order, with session IDs so one UDP socket serves many transfers</li><li>Up to 16 concurrent TCP clients and simultaneous downloads, served by a task queue</li></ul>
+        <ul><li>Go-Back-N sliding window with cumulative ACKs, timeouts and retransmission</li><li>Packed 25-byte packet header in network byte order, with session IDs so one UDP socket serves many transfers</li><li>Up to 16 concurrent TCP clients and simultaneous downloads, served by a task queue</li></ul>
         <div class="tags"><span class="tag">C++</span><span class="tag">TCP</span><span class="tag">UDP</span><span class="tag">Reliability protocols</span><span class="tag">Multithreading</span></div>
         <div class="links"><a class="btn" href="https://github.com/Aybss/udp-transfer">Source on GitHub</a></div>
       </div>
@@ -208,22 +212,24 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
 
 
     <article class="card" id="deepfake-detector">
-      <div class="media plain"><span class="ph">SCAN</span><span class="badge">Security · Web</span></div>
+      <div class="media slideshow"><img src="assets/deepfake-ui.jpg" alt="Deepfake Detector popup and the overlay's scanning, clean and detected states" loading="lazy" class="on"><img src="assets/deepfake-flow.svg" alt="Deepfake Detector flow: tab watcher, page script, Deepware API and overlay" loading="lazy"><span class="badge">Security · Web</span><span class="dots"><i></i><i></i></span></div>
       <div class="body">
         <h3>Deepfake Detector</h3>
         <div class="meta">JavaScript · Chrome Extension (MV3) · Team of 4</div>
         <p>A browser extension that automatically scans videos on YouTube, Facebook and Twitter for deepfaked content and shows the result in an on-page overlay. Built for a Security Technology and Innovation project at Temasek Polytechnic (2021).</p>
+        <p class="role"><b>My role:</b> design and UI/UX prototype, and integrating the Deepware scanning API.</p>
         <ul><li>Background service worker watches tab changes and detects supported video pages</li><li>Content script sends the video to the Deepware scanning API and polls for the report</li><li>Draggable overlay with a loading state and a per-model result table, plus an on/off popup switch</li></ul>
         <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chrome Extensions</span><span class="tag">REST APIs</span><span class="tag">Deepfake detection</span></div>
       </div>
     </article>
     <article class="card" id="mp-ache">
-      <div class="media plain"><span class="ph">MPI</span><span class="badge">Security · Parallelism</span></div>
+      <div class="media slideshow"><img src="assets/mpache-arch.svg" alt="MP-ACHE architecture: keygen, clients encrypting inputs, cloud computing on ciphertexts with MPI, and decryption" loading="lazy" class="on"><span class="badge">Security · Parallelism</span></div>
       <div class="body">
         <h3>MP-ACHE</h3>
-        <div class="meta">C · MPI / OpenMP</div>
-        <p>A research extension on homomorphic encryption, exploring parallel processing with MPI or OpenMP.</p>
-        <div class="tags"><span class="tag">C</span><span class="tag">Parallelism</span><span class="tag">Cryptography</span></div>
+        <div class="meta">C · Python · MPI / OpenMP · Team of 2</div>
+        <p>A research extension on arithmetic-circuit homomorphic encryption: computing on encrypted data in the cloud, sped up with parallel processing.</p>
+        <ul><li>32, 64 and 128-bit encrypted computations parallelised with MPI</li><li>OpenMP and MPI code paths integrated into one system using Paramiko SSH</li><li>Separate keygen, client and cloud roles, so the cloud never sees plaintext</li></ul>
+        <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">MPI</span><span class="tag">OpenMP</span><span class="tag">Homomorphic encryption</span></div>
         <div class="links"><a class="btn" href="https://github.com/Aybss/MP-ACHE">Source on GitHub</a></div>
       </div>
     </article>
@@ -252,6 +258,7 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
   </ul>
 </div></section>
 </main>
+<div class="lightbox" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
 
 <footer id="contact"><div class="wrap">
   <h2>Contact</h2>
@@ -269,6 +276,14 @@ document.querySelectorAll('.slideshow').forEach(function(box){
   box.closest('.card').addEventListener('mouseleave',start);
   start();
 });
+document.querySelectorAll('.media.slideshow').forEach(function(m){
+  m.addEventListener('click',function(){
+    var img=m.querySelector('img.on')||m.querySelector('img');var lb=document.getElementById('lb');
+    lb.querySelector('img').src=img.src;lb.querySelector('img').alt=img.alt;lb.classList.add('open');
+  });
+});
+document.getElementById('lb').addEventListener('click',function(){this.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('open');});
 </script>
 </body>
 </html>
