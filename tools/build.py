@@ -162,7 +162,7 @@ history=[
 ("Apr 2022 to Jun 2022","Temporary Staff","BGC Group, placed at Republic Polytechnic","Processed around 7,000 bursary applications and income documents, calculated per capita and gross monthly household income, and answered student emails."),
 ("Sep 2021 to Feb 2022","IT Audit Intern","UOB Kay Hian","Wrote up issues with risk ratings and recommendations, and followed up on remediation."),
 ("2019 to 2022","Diploma in Cybersecurity and Digital Forensics","Temasek Polytechnic",None),
-("2017","Volunteer","Willing Hearts","Prepared meals in the soup kitchen and supported food distribution logistics for beneficiaries across Singapore."),
+("2017","Volunteer","Willing Hearts","Prepared meals in the soup kitchen and supported food distribution logistics at one of its branches."),
 ("Jun 2016","Volunteer","St Luke's ElderCare, SLECAGE Programme","Spent time talking with elderly clients and helped prepare activities for them."),
 ]
 hist="".join(f'''
