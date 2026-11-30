@@ -94,6 +94,10 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
 .lightbox{position:fixed;inset:0;background:rgba(5,8,12,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:3vh 3vw}
 .lightbox.open{display:flex}
 .lightbox img{max-width:100%;max-height:100%;border-radius:.6rem;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.media video{width:100%;height:100%;object-fit:cover;display:block}
+.media.video{cursor:zoom-in}
+.vtag{position:absolute;right:.8rem;bottom:.7rem;z-index:2;font-size:.7rem;font-family:ui-monospace,Consolas,monospace;padding:.15rem .5rem;border-radius:999px;background:rgba(10,13,18,.7);color:var(--text)}
+.lightbox video{max-width:100%;max-height:100%;border-radius:.6rem}
 </style>
 </head>
 <body>
@@ -120,7 +124,7 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
   <div class="grid">
 
     <article class="card" id="spellwright">
-      <div class="media slideshow"><img src="assets/spellwright.jpg" alt="Spellwright: main menu" loading="lazy" class="on"><span class="badge">Procedural generation</span></div>
+      <div class="media video"><video src="assets/spellwright-reel.mp4" poster="assets/spellwright-reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Spellwright generator highlights: generated dungeons, one to five floors, quadrant themes, special rooms and the start room hub"></video><span class="badge">Procedural generation</span><span class="vtag">▶ generator clips</span></div>
       <div class="body">
         <h3>Spellwright</h3>
         <div class="meta">Unity 6 · C# · Team of 8</div>
@@ -258,7 +262,7 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
   </ul>
 </div></section>
 </main>
-<div class="lightbox" id="lb" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+<div class="lightbox" id="lb" role="dialog" aria-label="Enlarged view"><img alt=""><video muted loop playsinline controls></video></div>
 
 <footer id="contact"><div class="wrap">
   <h2>Contact</h2>
@@ -276,14 +280,18 @@ document.querySelectorAll('.slideshow').forEach(function(box){
   box.closest('.card').addEventListener('mouseleave',start);
   start();
 });
-document.querySelectorAll('.media.slideshow').forEach(function(m){
+var lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbVid=lb.querySelector('video');
+function closeLb(){lb.classList.remove('open');lbVid.pause();}
+document.querySelectorAll('.media.slideshow,.media.video').forEach(function(m){
   m.addEventListener('click',function(){
-    var img=m.querySelector('img.on')||m.querySelector('img');var lb=document.getElementById('lb');
-    lb.querySelector('img').src=img.src;lb.querySelector('img').alt=img.alt;lb.classList.add('open');
+    var v=m.querySelector('video');
+    if(v){lbImg.style.display='none';lbVid.style.display='';lbVid.src=v.currentSrc||v.src;lbVid.currentTime=v.currentTime;lbVid.play();}
+    else{var img=m.querySelector('img.on')||m.querySelector('img');lbVid.style.display='none';lbImg.style.display='';lbImg.src=img.src;lbImg.alt=img.alt;}
+    lb.classList.add('open');
   });
 });
-document.getElementById('lb').addEventListener('click',function(){this.classList.remove('open');});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').classList.remove('open');});
+lb.addEventListener('click',function(e){if(e.target!==lbVid)closeLb();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
 </script>
 </body>
 </html>
