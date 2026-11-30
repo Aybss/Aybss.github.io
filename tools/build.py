@@ -90,7 +90,7 @@ dict(slug="deepfake-detector",title="Deepfake Detector",tagline="Flags deepfakes
  imgs=[("deepfake-ui.jpg","Deepfake Detector popup and overlay states"),("deepfake-flow.svg","Deepfake Detector flow diagram")],
  links=[]),
 dict(slug="mp-ache",title="MP-ACHE",tagline="Compute on data you cannot read",
- desc="A research extension on homomorphic encryption. 32, 64 and 128-bit encrypted computations parallelised with MPI, with OpenMP and MPI joined through Paramiko SSH. Team of 2.",
+ desc="MP-ACHE stands for Major Project, Arithmetic Circuit Homomorphic Encryption. A research extension that speeds up encrypted computing with parallel processing. 32, 64 and 128-bit encrypted computations parallelised with MPI, with OpenMP and MPI joined through Paramiko SSH. Team of 2.",
  tags=["C","Python","MPI","OpenMP"],
  imgs=[("mpache-arch.svg","MP-ACHE architecture diagram")],
  links=[("Source","https://github.com/Aybss/MP-ACHE")]),
