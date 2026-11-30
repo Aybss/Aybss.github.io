@@ -27,31 +27,45 @@ h1{font-size:clamp(2.1rem,3.6vw,4.2rem);line-height:1.15;margin:.35em 0}
 .btn{display:inline-block;padding:.6rem 1.15rem;border-radius:.5rem;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:600}
 .btn.primary{background:var(--accent);color:#08130f;border-color:var(--accent)}
 .btn:hover{text-decoration:none;filter:brightness(1.12)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,25rem),1fr));gap:1.6rem}
+.card{background:linear-gradient(180deg,#171d26,#141920);border:1px solid var(--line);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(88,214,167,.55);box-shadow:0 14px 40px -12px rgba(0,0,0,.6),0 0 0 1px rgba(88,214,167,.15)}
+.media{aspect-ratio:16/9;background:#0b0f14;position:relative;overflow:hidden;flex:0 0 auto}
+.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover .media img{transform:scale(1.04)}
+.media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,13,18,.75));pointer-events:none}
+.media.plain{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,rgba(88,214,167,.18),transparent 55%),radial-gradient(circle at 80% 90%,rgba(122,162,255,.18),transparent 50%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px),#0d1218}
+.ph{font-family:ui-monospace,Consolas,monospace;font-size:3.2rem;font-weight:700;letter-spacing:.12em;color:rgba(230,237,243,.14)}
+.badge{position:absolute;left:.8rem;top:.8rem;z-index:2;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;background:rgba(10,13,18,.75);border:1px solid rgba(88,214,167,.45);color:var(--accent);backdrop-filter:blur(4px)}
+.dots{position:absolute;right:.8rem;bottom:.7rem;z-index:2;display:flex;gap:.3rem}
+.dots i{width:.45rem;height:.45rem;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s}
+.dots i.on{background:var(--accent)}
+.card .body{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+.card h3{margin:0;font-size:1.3rem}
+.meta{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:var(--accent2);margin-top:-.35rem}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.role{padding:.55rem .75rem;border-left:3px solid var(--accent);background:rgba(88,214,167,.06);border-radius:0 .4rem .4rem 0}
+.role b{color:var(--text)}
+.card ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+.card li{margin:.15rem 0}
+.card li::marker{color:var(--accent)}
+.mt{margin-top:.6rem!important}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.4rem}
+.tag{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:.12rem .6rem;color:var(--muted);background:rgba(255,255,255,.02)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.links a.btn{padding:.45rem .9rem;font-size:.9rem}
+details{color:var(--muted);font-size:.9rem}
+details summary{cursor:pointer;color:var(--accent2)}
+details[open]>summary{margin-bottom:.4rem}
+details.sha{font-size:.78rem}
+details.sha summary{color:var(--muted)}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:-2rem 10% auto;height:70%;background:radial-gradient(ellipse at center,rgba(88,214,167,.12),transparent 65%);z-index:-1;pointer-events:none}
 section{padding:3rem 0;border-top:1px solid var(--line)}
 h2{font-size:1.6rem;margin:0 0 .4rem}
 .sub{color:var(--muted);margin:0 0 1.6rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.4rem}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;overflow:hidden;display:flex;flex-direction:column}
-.media{aspect-ratio:16/9;background:linear-gradient(135deg,#1b2a3a,#14352c);position:relative;overflow:hidden}
-.media img{width:100%;height:100%;object-fit:cover;display:block}
-.media.plain{display:flex;align-items:flex-end;padding:.8rem 1rem;font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:.85rem}
-.card .body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
-.card h3{margin:0;font-size:1.2rem}
-.card p{margin:0;color:var(--muted);font-size:.97rem}
-.card p b.r{color:var(--text)}
-.card ul{margin:0;padding-left:1.15rem;color:var(--muted);font-size:.95rem}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
-.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
-.links a.btn{padding:.45rem .9rem;font-size:.9rem}
-details{color:var(--muted);font-size:.88rem}
-details summary{cursor:pointer}
 code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;word-break:break-all;color:var(--text)}
-.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(18rem,5fr) 7fr}
-.card.wide .medias{display:flex;flex-direction:column;gap:2px;align-self:start}
-
-.card.wide .medias .media{aspect-ratio:16/9;flex:0 0 auto}
-@media(max-width:60rem){.card.wide{grid-template-columns:1fr}}
 .note{background:#1a2230;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1.1rem;color:var(--muted);font-size:.92rem;margin-top:1.4rem}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.4rem}
 .cols h3{font-size:1rem;margin:0 0 .5rem;color:var(--accent)}
@@ -66,7 +80,6 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
 .slideshow{position:relative;overflow:hidden}
 .slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .slideshow img.on{opacity:1}
-.slideshow img:first-child{position:relative}
 @media (prefers-reduced-motion:reduce){.slideshow img{transition:none}}
 </style>
 </head>
@@ -92,129 +105,94 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
   <p class="sub">Team and individual work from my degree. Windows builds can be downloaded; they are desktop applications and do not run in the browser.</p>
   <div class="grid">
 
-    <article class="card wide">
-      <div class="medias"><div class="media slideshow"><img src="assets/spellwright.jpg" alt="Spellwright: main menu, generated dungeon rooms, corridors and minimap" loading="lazy" class="on"></div></div>
+    <article class="card" id="spellwright">
+      <div class="media slideshow"><img src="assets/spellwright.jpg" alt="Spellwright: main menu" loading="lazy" class="on"><span class="badge">Procedural generation</span></div>
       <div class="body">
         <h3>Spellwright</h3>
-        <p>A first-person spell-building roguelike prototype (GAM300, Milestone 3, Team 02, team of 8). Every run takes place in a newly generated dungeon. Downloadable Windows build (~58 MB).</p>
-        <p><b class="r">My role:</b> level generation programmer. I owned the generator that builds every dungeon, makes sure it is playable, and dresses it so it looks hand-made.</p>
-        <ul>
-          <li><b>Procedural dungeon generator:</b> grid-based room placement with rotated room prefabs, hallways that join rooms only at real door sockets, and special rooms (start, shop, treasure, challenge, boss) placed by rules such as a minimum distance to the boss</li>
-          <li><b>Multi-floor dungeons:</b> floors stacked and connected by planned ramps, with space reserved and rooms forced at both ends, and one-sided ramps removed</li>
-          <li><b>Guaranteed playability:</b> every level is checked so all rooms and the boss are reachable; gaps get connector rooms, and if that fails the generator retries with a new seed</li>
-        </ul>
-        <details><summary>More about my work</summary>
-          <ul style="margin-top:.5rem">
-            <li><b>Designer-safe settings:</b> added Max Rooms and Max Hallway Length, and locked settings that could break levels to safe values, such as minimum hallway width and height so the player and enemies always fit</li>
-            <li><b>Wall dressing system:</b> a data-driven profile asset designers tune without code. It places props, wall tints, lights and decals along room walls, keeps doorways clear, and follows the level seed so the same seed always looks the same</li>
-            <li><b>Tiled hallway walls:</b> replaced one stretched wall piece with repeated tiles, fixing distorted textures in long corridors</li>
-            <li><b>Combat room gates:</b> gates drop over every doorway when the player enters a combat room and stay shut until every enemy is defeated</li>
-            <li><b>Room contents and portals:</b> fixed special room contents not rotating with their room, and placed portals at set points in each special room, with the player spawning at the hub and a return portal in every special room</li>
-          </ul>
-          <p style="margin:.7rem 0 .2rem;color:var(--text)"><b>Challenges</b></p>
-          <ul>
-            <li><b>Always-playable random levels:</b> making sure every seed produces a level you can finish, especially across multiple floors, was most of the work. I solved it with a validation pass, connector rooms and seed retries</li>
-            <li><b>Designers versus edge cases:</b> exposing settings to designers meant guarding against values that silently break levels, so limits and safe minimums are built in</li>
-          </ul>
-        </details>
-        <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Procedural generation</span><span class="tag">NavMesh</span><span class="tag">ScriptableObjects</span><span class="tag">Git / LFS</span></div>
-        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer</a></div>
-        <details><summary>Verify the download (SHA-256)</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details>
+        <div class="meta">Unity 6 · C# · Team of 8</div>
+        <p>A first-person spell-building roguelike prototype. Every run takes place in a newly generated dungeon.</p>
+        <p class="role"><b>My role:</b> level generation programmer. I owned the generator that builds every dungeon, keeps it playable, and dresses it so it looks hand-made.</p>
+        <ul><li>Grid-based room placement with rotated prefabs, door-socket hallways and rule-placed special rooms</li><li>Multi-floor dungeons joined by planned ramps</li><li>Validation pass so every room and the boss is reachable, with connector rooms and seed retries</li></ul>
+        <details><summary>More details</summary><ul><li><b>Designer-safe settings:</b> Max Rooms and Max Hallway Length, with safe minimums so the player and enemies always fit</li><li><b>Wall dressing system:</b> a data-driven profile designers tune without code; places props, tints, lights and decals, keeps doorways clear, and follows the level seed</li><li><b>Tiled hallway walls:</b> repeated tiles instead of one stretched piece, fixing distorted textures in long corridors</li><li><b>Combat room gates:</b> gates drop over doorways on entry and stay shut until every enemy is defeated</li><li><b>Room contents and portals:</b> special room contents rotate with their room; hub spawn and return portals in every special room</li></ul><p class="mt"><b>Challenges:</b> making every seed produce a finishable level, especially across floors, and guarding designer settings against values that silently break levels.</p></details>
+        <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Procedural generation</span><span class="tag">NavMesh</span><span class="tag">ScriptableObjects</span></div>
+        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer</a><details class="sha"><summary>SHA-256</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details></div>
       </div>
     </article>
 
-    <article class="card wide">
-      <div class="medias">
-        <div class="media" style="aspect-ratio:4/3"><img src="assets/bomberman.jpg" alt="Blast Arena gameplay with four players, crates, bombs and power-ups" loading="lazy"></div>
-        <div class="media" style="aspect-ratio:4/3"><img src="assets/bomberman-round-over.jpg" alt="Blast Arena round over screen" loading="lazy"></div>
-      </div>
+    <article class="card" id="blast-arena">
+      <div class="media slideshow"><img src="assets/bomberman.jpg" alt="Blast Arena: gameplay with four players, crates, bombs and power-ups" loading="lazy" class="on"><img src="assets/bomberman-round-over.jpg" alt="Blast Arena: round over screen" loading="lazy"><span class="badge">Networking · Security</span><span class="dots"><i></i><i></i></span></div>
       <div class="body">
-        <h3>Blast Arena (CSD3116 team project)</h3>
-        <p>A real-time, distributed and secure Bomberman-style multiplayer simulation written in C, built on Cyclone DDS, OpenGL and GLFW for the Low-Level Programming course. Team of 2. Builds and runs on Linux (Ubuntu on WSL) and macOS.</p>
-        <!-- Add your role here, for example: "My role: ..." -->
-        <ul>
-          <li><b>Networking:</b> one authoritative server at a 60 Hz tick, snapshots at 30 Hz, and DDS topics with tuned reliability (reliable for joins and inputs, best-effort for state, transient-local for the map)</li>
-          <li><b>Smooth movement:</b> a jitter-buffered interpolation system draws the world 80 ms in the past. In a simulated test it removed all freezes (0, versus 54 to 96 with arrival-time interpolation at 30 to 45 ms of jitter)</li>
-          <li><b>Security:</b> DDS Security with certificate authentication, encrypted traffic and per-topic access control; the server rejects inputs that try to control another player; a one-time join code is used to issue player certificates</li>
-          <li><b>Quality:</b> unit tests for the game rules and interpolation (116 checks), and the project documents AddressSanitizer, UBSan, Valgrind and perf results</li>
-        </ul>
-        <div class="tags"><span class="tag">C</span><span class="tag">Cyclone DDS</span><span class="tag">OpenGL</span><span class="tag">GLFW</span><span class="tag">DDS Security</span><span class="tag">Linux / WSL</span><span class="tag">CMake</span></div>
+        <h3>Blast Arena</h3>
+        <div class="meta">C · Cyclone DDS · OpenGL · Team of 2</div>
+        <p>A real-time, distributed and secure Bomberman-style multiplayer simulation for the Low-Level Programming course. Builds on Linux (Ubuntu on WSL) and macOS.</p>
+        <ul><li>Authoritative server at 60 Hz, 30 Hz snapshots, DDS topics with tuned reliability QoS</li><li>Jitter-buffered interpolation: 0 freezes versus 54 to 96 with arrival-time interpolation under 30 to 45 ms jitter</li><li>DDS Security: certificate authentication, encrypted traffic and per-topic access control</li></ul>
+        <details><summary>More details</summary><ul><li>Server rejects inputs that try to control another player; a one-time join code issues player certificates</li><li>Unit tests for the game rules and interpolation (116 checks)</li><li>AddressSanitizer, UBSan, Valgrind and perf results documented</li></ul></details>
+        <div class="tags"><span class="tag">C</span><span class="tag">Cyclone DDS</span><span class="tag">DDS Security</span><span class="tag">OpenGL</span><span class="tag">Linux / WSL</span><span class="tag">CMake</span></div>
         <div class="links"><a class="btn" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Source on GitHub</a></div>
       </div>
     </article>
 
-    <article class="card">
-      <div class="media slideshow"><img src="assets/pistol-mayhem.jpg" alt="Pistol Mayhem: weapon trail and explosion" loading="lazy" class="on"><img src="assets/pm-portal.jpg" alt="Pistol Mayhem: a purple portal, enemies and a crater blasted into the terrain" loading="lazy"></div>
+    <article class="card" id="pistol-mayhem">
+      <div class="media slideshow"><img src="assets/pistol-mayhem.jpg" alt="Pistol Mayhem: weapon trail and explosion" loading="lazy" class="on"><img src="assets/pm-portal.jpg" alt="Pistol Mayhem: a purple portal, enemies and a crater blasted into the terrain" loading="lazy"><span class="badge">Graphics · Physics</span><span class="dots"><i></i><i></i></span></div>
       <div class="body">
         <h3>Pistol Mayhem</h3>
-        <p>A Noita-inspired, physics-driven game where different weapons interact with the elements in the world, such as water combined with electricity. Team of 4, built on our own custom engine. Downloadable Windows build (zip, ~2 MB).</p>
-        <p><strong>My role:</strong> shaders and rendering programmer. I wrote the shaders and the rendering for the game.</p>
-        <div class="tags"><span class="tag">Custom engine</span><span class="tag">Shaders</span><span class="tag">Rendering</span><span class="tag">Physics</span><span class="tag">Windows</span></div>
-        <div class="links"><a class="btn primary" href="downloads/Pistol%20Mayhem.zip">Download (zip)</a></div>
-        <details><summary>Verify the download (SHA-256)</summary><code>041717cef14c440ddce7b0323c918f53f8ee1611c78f5dae5251e578276b1c2b</code></details>
+        <div class="meta">Custom engine · Team of 4</div>
+        <p>A Noita-inspired, physics-driven game where weapons interact with the elements in the world, such as water combined with electricity.</p>
+        <p class="role"><b>My role:</b> shaders and rendering programmer. I wrote the shaders and the rendering for the game.</p>
+        <div class="tags"><span class="tag">Custom engine</span><span class="tag">Shaders</span><span class="tag">Rendering</span><span class="tag">Physics</span></div>
+        <div class="links"><a class="btn primary" href="downloads/Pistol%20Mayhem.zip">Download (zip, 2 MB)</a><details class="sha"><summary>SHA-256</summary><code>041717cef14c440ddce7b0323c918f53f8ee1611c78f5dae5251e578276b1c2b</code></details></div>
       </div>
     </article>
 
-    <article class="card">
-      <div class="media slideshow"><img src="assets/fools-gambit.jpg" alt="Fool's Gambit: card select, fight with hit effects, health bars and Fate meters" loading="lazy" class="on"></div>
+    <article class="card" id="fools-gambit">
+      <div class="media slideshow"><img src="assets/fools-gambit.jpg" alt="Fool's Gambit: fight with health bars, a round timer and Fate meters" loading="lazy" class="on"><span class="badge">Graphics</span></div>
       <div class="body">
         <h3>Fool's Gambit</h3>
-        <p>A 2D fighting game with a downloadable Windows build (~223 MB).</p>
-        <p><b class="r">My role:</b> rendering programmer. I built the game's rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
-        <ul>
-          <li>Rendering in <b>C++ and OpenGL</b></li>
-          <li>Shaders written in <b>GLSL</b></li>
-          <li>Visual effects built on the shader pipeline</li>
-        </ul>
-        <!-- Add specifics here: which effects, techniques (batching, post-processing, etc.) and team size. -->
+        <div class="meta">C++ · OpenGL · GLSL</div>
+        <p>A 2D fighting game with a hand-drawn, tarot-card style.</p>
+        <p class="role"><b>My role:</b> rendering programmer. I built the game's rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
+        <ul><li>Rendering in C++ and OpenGL</li><li>Shaders written in GLSL</li><li>Visual effects built on the shader pipeline</li></ul>
         <div class="tags"><span class="tag">C++</span><span class="tag">OpenGL</span><span class="tag">GLSL</span><span class="tag">Shaders</span><span class="tag">VFX</span></div>
-        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer</a></div>
-        <details><summary>Verify the download (SHA-256)</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details>
+        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer</a><details class="sha"><summary>SHA-256</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details></div>
       </div>
     </article>
 
-    <article class="card">
-      <div class="media plain">C++ · UDP · Opus</div>
+    <article class="card" id="tanknet">
+      <div class="media plain"><span class="ph">UDP</span><span class="badge">Networking</span></div>
       <div class="body">
         <h3>TankNet</h3>
-        <p>Networked real-time multiplayer simulation (team of 3, 2025).</p>
-        <ul>
-          <li>Server-authoritative design over non-blocking UDP, up to 6 clients</li>
-          <li>Custom binary protocol, LAN discovery, 20 Hz state replication</li>
-          <li>VoIP with the Opus codec and a jitter buffer</li>
-          <li>Deterministic 60 Hz fixed-timestep server logic</li>
-        </ul>
-        <div class="tags"><span class="tag">Networking</span><span class="tag">UDP</span><span class="tag">C++</span></div>
+        <div class="meta">C++17 · SFML · UDP · Team of 3</div>
+        <p>A networked real-time multiplayer tank arena over LAN, with voice chat.</p>
+        <ul><li>Server-authoritative design over non-blocking UDP, up to 6 clients</li><li>Custom binary protocol, LAN discovery, 20 Hz state replication</li><li>VoIP with the Opus codec and a jitter buffer</li></ul>
+        <details><summary>More details</summary><ul><li>Deterministic 60 Hz fixed-timestep server logic</li></ul></details>
+        <div class="tags"><span class="tag">C++</span><span class="tag">UDP</span><span class="tag">Opus</span><span class="tag">Networking</span></div>
         <div class="links"><a class="btn" href="https://github.com/Aybss/csd2160-lan-game">Source on GitHub</a></div>
       </div>
     </article>
 
-    <article class="card">
-      <div class="media slideshow"><img src="assets/castle-1.jpg" alt="C.A.S.T.L.E.: agents with hunger, thirst and fatigue bars on a resource-filled map" loading="lazy" class="on"><img src="assets/castle-2.jpg" alt="C.A.S.T.L.E.: free camera view of the survival simulation" loading="lazy"></div>
+    <article class="card" id="castle">
+      <div class="media slideshow"><img src="assets/castle-1.jpg" alt="Project C.A.S.T.L.E.: agents with hunger, thirst and fatigue bars on a resource-filled map" loading="lazy" class="on"><img src="assets/castle-2.jpg" alt="Project C.A.S.T.L.E.: free camera view of the survival simulation" loading="lazy"><span class="badge">AI · Simulation</span><span class="dots"><i></i><i></i></span></div>
       <div class="body">
         <h3>Project C.A.S.T.L.E.</h3>
-        <p>Survival simulation with decentralised, SLAM-style agents (team of 5, 2026).</p>
-        <ul>
-          <li>C++ native DLL backend called from Unity via P/Invoke</li>
-          <li>Weighted 8-directional A* and a GOAP planner</li>
-          <li>Shared fog-of-war memory merged with bitwise operations</li>
-          <li>Procedural maps using Prim's MST, Bresenham lines and BFS repair</li>
-        </ul>
+        <div class="meta">C++ · Unity · Team of 5</div>
+        <p>A survival simulation with decentralised, SLAM-style agents that have different impairments.</p>
+        <ul><li>C++ native DLL backend called from Unity via P/Invoke</li><li>Weighted 8-directional A* and a GOAP planner</li><li>Shared fog-of-war memory merged with bitwise operations</li></ul>
+        <details><summary>More details</summary><ul><li>Procedural maps using Prim's MST, Bresenham lines and BFS repair</li></ul></details>
         <div class="tags"><span class="tag">C++</span><span class="tag">AI</span><span class="tag">Pathfinding</span><span class="tag">Unity</span></div>
         <div class="links"><a class="btn" href="https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw">Demo files</a></div>
       </div>
     </article>
 
-    <article class="card">
-      <div class="media plain">C · MPI / OpenMP · security</div>
+    <article class="card" id="mp-ache">
+      <div class="media plain"><span class="ph">MPI</span><span class="badge">Security · Parallelism</span></div>
       <div class="body">
         <h3>MP-ACHE</h3>
-        <p>Research extension on homomorphic encryption, exploring parallel processing with MPI or OpenMP.</p>
+        <div class="meta">C · MPI / OpenMP</div>
+        <p>A research extension on homomorphic encryption, exploring parallel processing with MPI or OpenMP.</p>
         <div class="tags"><span class="tag">C</span><span class="tag">Parallelism</span><span class="tag">Cryptography</span></div>
         <div class="links"><a class="btn" href="https://github.com/Aybss/MP-ACHE">Source on GitHub</a></div>
       </div>
     </article>
-
   </div>
   <div class="note"><b>Running the downloads:</b> they are unsigned Windows programs, so Windows SmartScreen may warn you. You can compare the SHA-256 value on each card with the downloaded file (<code>certutil -hashfile file SHA256</code>) before running it.</div>
 </div></section>
@@ -250,10 +228,11 @@ footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
 document.querySelectorAll('.slideshow').forEach(function(box){
   var imgs=box.querySelectorAll('img'),i=0,t;
   if(imgs.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  function next(){imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');}
+  var dots=box.querySelectorAll('.dots i');if(dots[0])dots[0].classList.add('on');
+  function next(){imgs[i].classList.remove('on');if(dots[i])dots[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');if(dots[i])dots[i].classList.add('on');}
   function start(){t=setInterval(next,3500);}
-  box.addEventListener('mouseenter',function(){clearInterval(t);});
-  box.addEventListener('mouseleave',start);
+  box.closest('.card').addEventListener('mouseenter',function(){clearInterval(t);});
+  box.closest('.card').addEventListener('mouseleave',start);
   start();
 });
 </script>
