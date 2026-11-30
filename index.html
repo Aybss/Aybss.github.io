@@ -30,6 +30,7 @@ h2{font-size:1.5rem;margin:0 0 6px}
 .sub{color:var(--muted);margin:0 0 26px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card.wide{grid-column:1/-1}
 .thumb{height:120px;background:linear-gradient(135deg,#1b2a3a,#14352c);display:flex;align-items:flex-end;padding:12px 16px;font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:.85rem}
 .card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{margin:0;font-size:1.15rem}
@@ -107,26 +108,20 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
     </article>
 
     <article class="card">
-      <div class="thumb">Real-time · Windows build</div>
+      <div class="thumb">2D fighting game · C++ · OpenGL</div>
       <div class="body">
         <h3>Fool's Gambit</h3>
-        <p>Windows application with a downloadable installer (~223 MB).</p>
-        <!-- Add a 2-3 line description, your role and a screenshot or video here. -->
-        <div class="tags"><span class="tag">Windows</span><span class="tag">Real-time</span></div>
+        <p>A 2D fighting game with a downloadable Windows build (~223 MB).</p>
+        <p><b style="color:var(--text)">My role:</b> rendering programmer. I built the game's rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
+        <ul>
+          <li>Rendering in <b>C++ and OpenGL</b></li>
+          <li>Shaders written in <b>GLSL</b></li>
+          <li>Visual effects built on the shader pipeline</li>
+        </ul>
+        <!-- Add specifics here: which effects, techniques (batching, post-processing, etc.), team size, and a screenshot or video. -->
+        <div class="tags"><span class="tag">C++</span><span class="tag">OpenGL</span><span class="tag">GLSL</span><span class="tag">Shaders</span><span class="tag">VFX</span></div>
         <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer</a></div>
         <details><summary>Verify the download (SHA-256)</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="thumb">GAM300 · Milestone 3 · Team 02</div>
-      <div class="body">
-        <h3>Spellwright</h3>
-        <p>Team project for GAM300 (Milestone 3, Team 02) with a downloadable installer (~58 MB).</p>
-        <!-- Add a 2-3 line description, your role and a screenshot or video here. -->
-        <div class="tags"><span class="tag">Windows</span><span class="tag">Team project</span></div>
-        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer</a></div>
-        <details><summary>Verify the download (SHA-256)</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details>
       </div>
     </article>
 
@@ -140,6 +135,38 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
     </article>
 
+    
+
+    <article class="card wide">
+      <div class="thumb">Spell-building roguelike · Unity 6 · C#</div>
+      <div class="body">
+        <h3>Spellwright</h3>
+        <p>A first-person spell-building roguelike prototype (GAM300, Milestone 3, Team 02, team of 8). Every run takes place in a newly generated dungeon. Downloadable Windows build (~58 MB).</p>
+        <p><b style="color:var(--text)">My role:</b> level generation programmer. I owned the generator that builds every dungeon, makes sure it is playable, and dresses it so it looks hand-made.</p>
+        <ul>
+          <li><b>Procedural dungeon generator:</b> grid-based room placement with rotated room prefabs, hallways that join rooms only at real door sockets, and special rooms (start, shop, treasure, challenge, boss) placed by rules such as a minimum distance to the boss</li>
+          <li><b>Multi-floor dungeons:</b> floors stacked and connected by planned ramps, with space reserved and rooms forced at both ends, and one-sided ramps removed</li>
+          <li><b>Guaranteed playability:</b> every level is checked so all rooms and the boss are reachable; gaps get connector rooms, and if that fails the generator retries with a new seed</li>
+        </ul>
+        <details><summary>More about my work</summary>
+          <ul style="margin-top:8px">
+            <li><b>Designer-safe settings:</b> added Max Rooms and Max Hallway Length, and locked settings that could break levels to safe values, such as minimum hallway width and height so the player and enemies always fit</li>
+            <li><b>Wall dressing system:</b> a data-driven profile asset designers tune without code. It places props, wall tints, lights and decals along room walls, keeps doorways clear, and follows the level seed so the same seed always looks the same</li>
+            <li><b>Tiled hallway walls:</b> replaced one stretched wall piece with repeated tiles, fixing distorted textures in long corridors</li>
+            <li><b>Combat room gates:</b> gates drop over every doorway when the player enters a combat room and stay shut until every enemy is defeated</li>
+            <li><b>Room contents and portals:</b> fixed special room contents not rotating with their room, and placed portals at set points in each special room, with the player spawning at the hub and a return portal in every special room</li>
+          </ul>
+          <p style="margin:10px 0 4px;color:var(--text)"><b>Challenges</b></p>
+          <ul>
+            <li><b>Always-playable random levels:</b> making sure every seed produces a level you can finish, especially across multiple floors, was most of the work. I solved it with a validation pass, connector rooms and seed retries</li>
+            <li><b>Designers versus edge cases:</b> exposing settings to designers meant guarding against values that silently break levels, so limits and safe minimums are built in</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Procedural generation</span><span class="tag">NavMesh</span><span class="tag">ScriptableObjects</span><span class="tag">Git / LFS</span></div>
+        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer</a></div>
+        <details><summary>Verify the download (SHA-256)</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details>
+      </div>
+    </article>
   </div>
   <div class="note"><b>Running the installers:</b> they are unsigned Windows installers, so Windows SmartScreen may warn you. You can compare the SHA-256 value on each card with the downloaded file (<code>certutil -hashfile file.exe SHA256</code>) before running it.</div>
 </div></section>
