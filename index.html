@@ -4,287 +4,374 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayob Yantzen | Software Engineer Portfolio</title>
-<meta name="description" content="Portfolio of Ayob Yantzen, third-year Computer Science (RTIS) student at DigiPen Singapore. C++, C, networking, security and real-time simulation.">
+<meta name="description" content="Portfolio of Ayob Yantzen, Computer Science student in Real-Time Interactive Simulation at DigiPen Singapore. C++, C, networking, security and real-time simulation.">
+<meta name="theme-color" content="#0e1013">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--text:#e6edf3;--muted:#9aa7b4;--accent:#58d6a7;--accent2:#7aa2ff}
+:root{
+  --bg:#0e1013;--bg2:#121519;--panel:#15191e;--line:#252a31;--line2:#323943;
+  --text:#e9e7e2;--muted:#9ba2ab;--dim:#6b727c;
+  --green:#8ae234;--green2:#73d216;--cyan:#34e2e2;--yellow:#fce94f;--purple:#ad7fa8;
+  --mono:"JetBrains Mono",ui-monospace,"Ubuntu Mono",Consolas,monospace;
+  --sans:"Ubuntu",system-ui,"Segoe UI",sans-serif;
+}
 *{box-sizing:border-box}
-/* Everything is sized in rem, and the root size grows with the screen width, so the page scales on any desktop size or aspect ratio. */
-html{scroll-behavior:smooth;font-size:clamp(15px,.35vw + 12.5px,26px)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
-a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{width:min(92vw,115rem);margin:0 auto}
-header.nav{position:sticky;top:0;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:3.4rem}
-.nav strong{letter-spacing:.02em}
-.nav nav a{margin-left:1.2rem;color:var(--muted);font-size:.95rem}
-.nav nav a:hover{color:var(--text);text-decoration:none}
-.hero{padding:clamp(2.5rem,6vh,5rem) 0 clamp(2rem,5vh,4rem);text-align:center}
-.avatar{width:10.5rem;height:10.5rem;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1.4rem;border:3px solid var(--accent);box-shadow:0 0 0 6px rgba(88,214,167,.12)}
-.eyebrow{font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:.9rem}
-h1{font-size:clamp(2.1rem,3.6vw,4.2rem);line-height:1.15;margin:.35em 0}
-.lead{color:var(--muted);max-width:56rem;margin:0 auto;font-size:1.1rem}
-.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;justify-content:center}
-.btn{display:inline-block;padding:.6rem 1.15rem;border-radius:.5rem;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:600}
-.btn.primary{background:var(--accent);color:#08130f;border-color:var(--accent)}
-.btn:hover{text-decoration:none;filter:brightness(1.12)}
+html{font-size:clamp(15px,.35vw + 11.5px,22px);scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+  radial-gradient(60rem 30rem at 85% -10%,rgba(138,226,52,.07),transparent 60%),
+  radial-gradient(50rem 30rem at -10% 40%,rgba(52,226,226,.05),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(90vw,82rem);margin:0 auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--green);color:#0e1013;padding:.5rem 1rem;z-index:100}
+.skip:focus{left:1rem}
 
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6rem}
-.grid>.card{flex:0 0 calc((100% - 3.2rem)/3)}
-@media(max-width:75rem){.grid>.card{flex-basis:calc((100% - 1.6rem)/2)}}
-@media(max-width:44rem){.grid>.card{flex-basis:100%}}
+/* header */
+header.nav{position:sticky;top:0;z-index:40;background:rgba(14,16,19,.82);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.scrolled{border-bottom-color:var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem;gap:1.5rem}
+.brand{font-family:var(--mono);font-size:.9rem;font-weight:500;display:flex;align-items:center;gap:.15rem}
+.brand .u{color:var(--green)}.brand .h{color:var(--cyan)}
+.cursor{display:inline-block;width:.55em;height:1.05em;background:var(--green);margin-left:.25rem;transform:translateY(.12em);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+nav.main{display:flex;gap:1.6rem;font-family:var(--mono);font-size:.8rem}
+nav.main a{color:var(--muted);padding:.4rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav.main a span{color:var(--dim);margin-right:.35rem;font-size:.7rem}
+nav.main a:hover,nav.main a.on{color:var(--text)}
+nav.main a.on{border-bottom-color:var(--green)}
+nav.main a.on span{color:var(--green)}
+.right{display:flex;align-items:center;gap:1.1rem;font-family:var(--mono);font-size:.8rem}
+.right a.t{color:var(--muted)}.right a.t:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.82rem;font-weight:500;padding:.6rem 1rem;border:1px solid var(--line2);border-radius:.4rem;background:var(--panel);transition:border-color .2s,background .2s,color .2s}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#0e1013}
+.btn.primary:hover{background:var(--green2)}
 
-.card{background:linear-gradient(180deg,#171d26,#141920);border:1px solid var(--line);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-4px);border-color:rgba(88,214,167,.55);box-shadow:0 14px 40px -12px rgba(0,0,0,.6),0 0 0 1px rgba(88,214,167,.15)}
-.media{aspect-ratio:16/9;background:#0b0f14;position:relative;overflow:hidden;flex:0 0 auto}
-.media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-.card:hover .media img{transform:scale(1.04)}
-.media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,13,18,.75));pointer-events:none}
-.media.plain{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,rgba(88,214,167,.18),transparent 55%),radial-gradient(circle at 80% 90%,rgba(122,162,255,.18),transparent 50%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 28px),#0d1218}
-.ph{font-family:ui-monospace,Consolas,monospace;font-size:3.2rem;font-weight:700;letter-spacing:.12em;color:rgba(230,237,243,.14)}
-.badge{position:absolute;left:.8rem;top:.8rem;z-index:2;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;background:rgba(10,13,18,.75);border:1px solid rgba(88,214,167,.45);color:var(--accent);backdrop-filter:blur(4px)}
-.dots{position:absolute;right:.8rem;bottom:.7rem;z-index:2;display:flex;gap:.3rem}
-.dots i{width:.45rem;height:.45rem;border-radius:50%;background:rgba(255,255,255,.35);transition:background .3s}
-.dots i.on{background:var(--accent)}
-.card .body{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
-.card h3{margin:0;font-size:1.3rem}
-.meta{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:var(--accent2);margin-top:-.35rem}
-.card p{margin:0;color:var(--muted);font-size:.96rem}
-.role{padding:.55rem .75rem;border-left:3px solid var(--accent);background:rgba(88,214,167,.06);border-radius:0 .4rem .4rem 0}
-.role b{color:var(--text)}
-.card ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
-.card li{margin:.15rem 0}
-.card li::marker{color:var(--accent)}
-.mt{margin-top:.6rem!important}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.4rem}
-.tag{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:.12rem .6rem;color:var(--muted);background:rgba(255,255,255,.02)}
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
-.links a.btn{padding:.45rem .9rem;font-size:.9rem}
-details{color:var(--muted);font-size:.9rem}
-details summary{cursor:pointer;color:var(--accent2)}
-details[open]>summary{margin-bottom:.4rem}
-details.sha{font-size:.78rem}
-details.sha summary{color:var(--muted)}
-.hero{position:relative}
-.hero::before{content:"";position:absolute;inset:-3rem 5% auto;height:80%;background:radial-gradient(ellipse at 35% 40%,rgba(88,214,167,.16),transparent 60%),radial-gradient(ellipse at 70% 60%,rgba(122,162,255,.14),transparent 60%);z-index:-1;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(-3%,0) scale(1)}to{transform:translate(3%,2%) scale(1.08)}}
-.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--text);padding:.3rem .85rem;border:1px solid var(--line);border-radius:999px;background:rgba(22,27,34,.7);margin-bottom:.9rem}
-.pulse{width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(88,214,167,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 .5rem rgba(88,214,167,0)}100%{box-shadow:0 0 0 0 rgba(88,214,167,0)}}
-@media (prefers-reduced-motion:reduce){.hero::before,.pulse{animation:none}}
-section{padding:3rem 0;border-top:1px solid var(--line)}
-h2{font-size:1.6rem;margin:0 0 .4rem}
-.sub{color:var(--muted);margin:0 0 1.6rem}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;word-break:break-all;color:var(--text)}
-.note{background:#1a2230;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1.1rem;color:var(--muted);font-size:.92rem;margin-top:1.4rem}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.4rem}
-.cols h3{font-size:1rem;margin:0 0 .5rem;color:var(--accent)}
-.cols ul{list-style:none;margin:0;padding:0;color:var(--muted)}
-.cols li{padding:.15rem 0}
-.timeline{list-style:none;padding:0;margin:1.2rem 0 0;color:var(--muted)}
-.timeline li{margin-bottom:.9rem}
-.timeline b{color:var(--text)}
-footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;text-align:center}
-@media(max-width:560px){.nav nav a:nth-child(n+4){display:none}}
+/* section heads */
+.eyebrow{display:flex;align-items:center;gap:.8rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.eyebrow::before{content:"";width:2.2rem;height:1px;background:var(--line2)}
+.eyebrow b{color:var(--green);font-weight:500}
+section{padding:5rem 0}
+section+section{border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--sans);letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(2rem,3.2vw,2.8rem);line-height:1.1;margin:1.1rem 0 .9rem}
+.sub{color:var(--muted);max-width:40rem;margin:0}
 
-.slideshow{position:relative;overflow:hidden}
-.slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+/* hero */
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:4rem;align-items:center;padding:6rem 0 5rem}
+.status{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.75rem;color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:.3rem .85rem;margin:1.4rem 0 1.2rem;background:var(--panel)}
+.pulse{width:.5rem;height:.5rem;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(138,226,52,.6)}70%{box-shadow:0 0 0 .5rem rgba(138,226,52,0)}100%{box-shadow:0 0 0 0 rgba(138,226,52,0)}}
+.hero h1{font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1.05}
+.hero h1 em{font-style:normal;color:var(--green)}
+.lead{color:var(--muted);font-size:1.05rem;margin:1.4rem 0 2rem;max-width:40rem}
+.lead span{display:block}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.portrait{justify-self:center;position:relative;width:min(100%,19rem);aspect-ratio:1}
+.portrait img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--green);display:block;position:relative;z-index:1}
+.portrait::before{content:"";position:absolute;inset:-1.2rem;border-radius:50%;border:1px dashed var(--line2);animation:spin 60s linear infinite}
+.portrait::after{content:"";position:absolute;inset:8%;border-radius:50%;background:var(--green);filter:blur(3rem);opacity:.18}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* terminal window frame */
+.term{border:1px solid var(--line2);border-radius:.6rem;overflow:hidden;background:#0a0c0f;box-shadow:0 1.5rem 3rem -1.5rem rgba(0,0,0,.7);transition:border-color .3s,transform .3s}
+.term .bar{display:flex;align-items:center;justify-content:space-between;height:2rem;padding:0 .8rem;background:#1b1f25;border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:.7rem;color:var(--dim)}
+.term .ttl::before{content:"";display:inline-block;width:.45rem;height:.45rem;margin-right:.5rem;border-radius:2px;background:var(--green);vertical-align:middle;opacity:.8}
+.win{display:flex;gap:.4rem}
+.win i{width:.65rem;height:.65rem;border-radius:50%;background:#3a4049}
+.win i:last-child{background:#e95420}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:zoom-in}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slideshow img{opacity:0;transition:opacity 1.2s ease}
 .slideshow img.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.slideshow img{transition:none}}
-.media.slideshow{cursor:zoom-in}
-.lightbox{position:fixed;inset:0;background:rgba(5,8,12,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:3vh 3vw}
+.dots{position:absolute;right:.7rem;bottom:.6rem;display:flex;gap:.3rem;z-index:2}
+.dots i{width:.4rem;height:.4rem;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots i.on{background:var(--green)}
+
+/* featured rows */
+.feats{margin-top:4rem;display:flex;flex-direction:column;gap:7rem}
+.feat{display:grid;grid-template-columns:1.15fr 1fr;gap:4rem;align-items:center}
+.feat.flip .term{order:2}
+.feat:hover .term{border-color:rgba(138,226,52,.5)}
+.meta{display:flex;align-items:center;gap:.7rem;font-family:var(--mono);font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.meta .num{color:var(--green)}
+.meta .rule{width:1.6rem;height:1px;background:var(--line2)}
+.meta .dot{width:.4rem;height:.4rem;border-radius:50%;background:var(--green)}
+.meta .stat{color:var(--green)}
+.info h3{font-size:clamp(1.7rem,2.4vw,2.2rem);margin:.7rem 0 .2rem}
+.tagline{font-family:var(--mono);font-size:.82rem;color:var(--cyan);margin:0 0 1rem}
+.desc{color:var(--muted);margin:0 0 1rem}
+.role{margin:0 0 1rem;padding:.7rem .9rem;border-left:3px solid var(--green);background:rgba(138,226,52,.06);border-radius:0 .4rem .4rem 0;color:var(--muted);font-size:.95rem}
+.role b{display:block;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:500;margin-bottom:.2rem}
+.pts{margin:0 0 1rem;padding:0;list-style:none;color:var(--muted);font-size:.93rem}
+.pts li,.more li{position:relative;padding-left:1.3rem;margin:.3rem 0}
+.pts li::before,.more li::before{content:"";position:absolute;left:0;top:.72em;width:.6rem;height:2px;background:var(--green)}
+details.more{margin:0 0 1rem;color:var(--muted);font-size:.9rem}
+details.more ul{list-style:none;padding:0;margin:.5rem 0 0}
+summary{cursor:pointer;font-family:var(--mono);font-size:.78rem;color:var(--cyan)}
+summary:hover{color:var(--text)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0 0 1.2rem}
+.tags li{font-family:var(--mono);font-size:.7rem;color:var(--muted);border:1px solid var(--line2);border-radius:.3rem;padding:.2rem .55rem;background:var(--bg2)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;font-family:var(--mono);font-size:.82rem}
+.lnk{color:var(--green);display:inline-flex;align-items:center;gap:.35rem;border-bottom:1px solid transparent;transition:border-color .2s}
+.lnk:hover{border-bottom-color:var(--green)}
+.arr{width:.5rem;height:.5rem;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.lnk:hover .arr{transform:translateX(.15rem) rotate(45deg)}
+details.sha summary{color:var(--dim);font-size:.72rem}
+details.sha code{display:block;margin-top:.4rem;font-size:.68rem;color:var(--dim);word-break:break-all}
+
+/* more work */
+.morehead{margin-top:7rem;padding-top:4rem;border-top:1px solid var(--line)}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}
+.mini h3{font-size:1.25rem;margin:1.2rem 0 .2rem}
+.mini .tagline{margin-bottom:.7rem}
+.mini .desc{font-size:.92rem}
+.mini:hover .term{border-color:rgba(138,226,52,.5)}
+.note{margin-top:4rem;font-size:.85rem;color:var(--dim);border:1px dashed var(--line2);border-radius:.5rem;padding:1rem 1.2rem}
+.note code{font-family:var(--mono);color:var(--muted)}
+
+/* skills */
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;margin-top:2.5rem}
+.cols h3{font-family:var(--mono);font-size:.78rem;font-weight:500;color:var(--green);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.8rem}
+.cols ul{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.92rem}
+.cols li{padding:.4rem 0;border-bottom:1px solid var(--line)}
+
+/* history */
+.hist{list-style:none;padding:0;margin:2.5rem 0 0}
+.hist li{display:grid;grid-template-columns:14rem 1fr;gap:2rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.hist li:last-child{border-bottom:1px solid var(--line)}
+.when{font-family:var(--mono);font-size:.78rem;color:var(--dim);padding-top:.25rem}
+.hist h3{font-size:1.15rem}
+.hist .org{color:var(--cyan);font-family:var(--mono);font-size:.8rem;margin:.2rem 0 .4rem}
+.hist p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
+.ftop{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+.ftop p{color:var(--muted);margin:.5rem 0 0;font-size:.9rem}
+.ftop nav{display:flex;flex-direction:column;gap:.5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.ftop nav a:hover{color:var(--green)}
+.fbot{display:flex;justify-content:space-between;padding-top:1.4rem;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(5,6,8,.93);display:none;align-items:center;justify-content:center;z-index:60;cursor:zoom-out;padding:3vh 3vw}
 .lightbox.open{display:flex}
-.lightbox img{max-width:100%;max-height:100%;border-radius:.6rem;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.media video{width:100%;height:100%;object-fit:cover;display:block}
-.media.video{cursor:zoom-in}
-.vtag{position:absolute;right:.8rem;bottom:.7rem;z-index:2;font-size:.7rem;font-family:ui-monospace,Consolas,monospace;padding:.15rem .5rem;border-radius:999px;background:rgba(10,13,18,.7);color:var(--text)}
-.lightbox video{max-width:100%;max-height:100%;border-radius:.6rem}
+.lightbox img,.lightbox video{max-width:100%;max-height:100%;border-radius:.5rem}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(1.5rem);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (max-width:70rem){.cols{grid-template-columns:repeat(3,1fr)}.minis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:56rem){
+  .hero{grid-template-columns:1fr;gap:2.5rem;padding-top:3.5rem}.portrait{grid-row:1;width:12rem;justify-self:start}
+  .feat{grid-template-columns:1fr;gap:1.8rem}.feat.flip .term{order:0}.feats{gap:4.5rem}
+  nav.main{display:none}.hist li{grid-template-columns:1fr;gap:.4rem}.ftop{grid-template-columns:1fr}
+}
+@media (max-width:40rem){.minis,.cols{grid-template-columns:1fr}.right a.t{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><strong>Ayob Yantzen</strong>
-<nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav></div></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="u">ayob</span><span class="h">yantzen</span><span class="cursor" aria-hidden="true"></span></a>
+  <nav class="main" aria-label="Sections"><a href="#projects"><span>01</span>projects</a><a href="#skills"><span>02</span>skills</a><a href="#background"><span>03</span>background</a></nav>
+  <div class="right"><a class="t" href="https://github.com/Aybss">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ayob-yantzen">Get in touch</a></div>
+</div></header>
 
-<main>
-<div class="wrap hero">
-  <img class="avatar" src="assets/ayob.jpg" alt="Photo of Ayob Yantzen">
-  <div class="status"><span class="pulse"></span>Open to IWSP placements, May 2027 to Apr 2028</div>
-  <div class="eyebrow">software engineer, systems, networking</div>
-  <h1>I build fast, networked,<br>real-time software.</h1>
-  <p class="lead">BSc Computer Science in Real-Time Interactive Simulation at DigiPen Singapore, Singapore Institute of Technology<br>Diploma in Cybersecurity and Digital Forensics from Temasek Polytechnic</p>
-  <div class="btns">
-    <a class="btn primary" href="#projects">See my projects</a>
-    <a class="btn" href="https://github.com/Aybss">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/ayob-yantzen">LinkedIn</a>
+<main id="main">
+<div class="wrap hero" id="top">
+  <div>
+    <div class="eyebrow"><b>whoami</b></div>
+    <div class="status"><span class="pulse"></span>Open to IWSP placements, May 2027 to Apr 2028</div>
+    <h1>I build fast, <em>networked</em>, real-time software.</h1>
+    <p class="lead"><span>BSc Computer Science in Real-Time Interactive Simulation at DigiPen Singapore, Singapore Institute of Technology</span><span>Diploma in Cybersecurity and Digital Forensics from Temasek Polytechnic</span></p>
+    <div class="btns"><a class="btn primary" href="#projects">See my projects</a><a class="btn" href="https://github.com/Aybss">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ayob-yantzen">LinkedIn</a></div>
   </div>
+  <div class="portrait"><img src="assets/ayob.jpg" alt="Photo of Ayob Yantzen"></div>
 </div>
 
 <section id="projects"><div class="wrap">
-  <h2>Projects</h2>
-  <p class="sub">Team and individual work from my degree. Windows builds can be downloaded. They are desktop applications and do not run in the browser.</p>
-  <div class="grid">
+  <div class="eyebrow"><b>ls</b> projects</div>
+  <h2>Things I've built.</h2>
+  <p class="sub">Games and simulations from my degree, from procedural generation and rendering to networked multiplayer and AI.</p>
+  <div class="feats">
+  <article class="feat reveal" id="spellwright">
+    <div class="term"><div class="bar"><span class="ttl">spellwright</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot video"><video src="assets/spellwright-reel.mp4" poster="assets/spellwright-reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Spellwright generator clips showing generated dungeons, one to five floors, quadrant themes, special rooms, the start room hub, the door frame fix and a seed retry"></video></div></div>
+    <div class="info">
+      <div class="meta"><span class="num">01</span><span class="rule"></span><span>Team of 8</span><span class="dot"></span><span class="stat">Playable build</span></div>
+      <h3>Spellwright</h3>
+      <p class="tagline">Every run is a new dungeon</p>
+      <p class="desc">A first-person spell-building roguelike prototype made in Unity 6. Every run takes place in a newly generated, multi-floor dungeon.</p>
+      <p class="role"><b>My role</b> Level generation programmer. I owned the generator that builds every dungeon, keeps it playable, and dresses it so it looks hand-made.</p>
+      <ul class="pts"><li>Grid-based room placement with rotated prefabs, door-socket hallways and rule-placed special rooms</li><li>Multi-floor dungeons joined by planned ramps</li><li>Validation pass so every room and the boss are reachable, with connector rooms and seed retries</li></ul>
+      <details class="more"><summary>More details</summary><ul><li>Designer-safe settings for Max Rooms and Max Hallway Length, with safe minimums so the player and enemies always fit</li><li>Data-driven wall dressing that designers tune without code. It places props, tints, lights and decals, keeps doorways clear, and follows the level seed</li><li>Tiled hallway walls instead of one stretched piece, which fixed distorted textures in long corridors</li><li>Combat room gates that drop over doorways on entry and stay shut until every enemy is defeated</li><li>Special room contents rotate with their room, with hub spawn and return portals in every special room</li></ul></details>
+      <ul class="tags"><li>Unity 6</li><li>C#</li><li>Procedural generation</li><li>NavMesh</li><li>ScriptableObjects</li></ul>
+      <div class="links"><a class="lnk" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer<span class="arr" aria-hidden="true"></span></a><details class="sha"><summary>SHA-256</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details></div>
+    </div>
+  </article>
 
-    <article class="card" id="spellwright">
-      <div class="media video"><video src="assets/spellwright-reel.mp4" poster="assets/spellwright-reel-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Spellwright generator highlights: generated dungeons, one to five floors, quadrant themes, special rooms, the start room hub, the door frame fix and a seed retry"></video><span class="badge">Procedural generation</span><span class="vtag">Generator clips</span></div>
-      <div class="body">
-        <h3>Spellwright</h3>
-        <div class="meta">Unity 6, C#, Team of 8</div>
-        <p>A first-person spell-building roguelike prototype. Every run takes place in a newly generated dungeon.</p>
-        <p class="role"><b>My role:</b> level generation programmer. I owned the generator that builds every dungeon, keeps it playable, and dresses it so it looks hand-made.</p>
-        <ul><li>Grid-based room placement with rotated prefabs, door-socket hallways and rule-placed special rooms</li><li>Multi-floor dungeons joined by planned ramps</li><li>Validation pass so every room and the boss is reachable, with connector rooms and seed retries</li></ul>
-        <details><summary>More details</summary><ul><li><b>Designer-safe settings:</b> Max Rooms and Max Hallway Length, with safe minimums so the player and enemies always fit</li><li><b>Wall dressing system:</b> a data-driven profile designers tune without code. It places props, tints, lights and decals, keeps doorways clear, and follows the level seed</li><li><b>Tiled hallway walls:</b> repeated tiles instead of one stretched piece, fixing distorted textures in long corridors</li><li><b>Combat room gates:</b> gates drop over doorways on entry and stay shut until every enemy is defeated</li><li><b>Room contents and portals:</b> special room contents rotate with their room, with a hub spawn and return portals in every special room</li></ul><p class="mt"><b>Challenges:</b> making every seed produce a finishable level, especially across floors, and guarding designer settings against values that silently break levels.</p></details>
-        <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Procedural generation</span><span class="tag">NavMesh</span><span class="tag">ScriptableObjects</span></div>
-        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer</a><details class="sha"><summary>SHA-256</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details></div>
-      </div>
+  <article class="feat reveal flip" id="blast-arena">
+    <div class="term"><div class="bar"><span class="ttl">blast-arena</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/bomberman.jpg" alt="Blast Arena gameplay with four players, crates, bombs and power-ups" loading="lazy" class="on"><img src="assets/bomberman-round-over.jpg" alt="Blast Arena round over screen" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
+    <div class="info">
+      <div class="meta"><span class="num">02</span><span class="rule"></span><span>Team of 2</span><span class="dot"></span><span class="stat">Source on GitHub</span></div>
+      <h3>Blast Arena</h3>
+      <p class="tagline">Secure real-time multiplayer over DDS</p>
+      <p class="desc">A real-time, distributed and secure Bomberman-style multiplayer simulation in C for the Low-Level Programming course. Builds on Linux (Ubuntu on WSL) and macOS.</p>
+      
+      <ul class="pts"><li>Authoritative server at 60 Hz with 30 Hz snapshots over DDS topics with tuned reliability QoS</li><li>Jitter-buffered interpolation with 0 freezes, versus 54 to 96 with arrival-time interpolation under 30 to 45 ms of jitter</li><li>DDS Security with certificate authentication, encrypted traffic and per-topic access control</li></ul>
+      <details class="more"><summary>More details</summary><ul><li>The server rejects inputs that try to control another player, and a one-time join code issues player certificates</li><li>Unit tests for the game rules and interpolation (116 checks)</li><li>AddressSanitizer, UBSan, Valgrind and perf results documented</li></ul></details>
+      <ul class="tags"><li>C</li><li>Cyclone DDS</li><li>DDS Security</li><li>OpenGL</li><li>Linux and WSL</li><li>CMake</li></ul>
+      <div class="links"><a class="lnk" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Source<span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </article>
+
+  <article class="feat reveal" id="pistol-mayhem">
+    <div class="term"><div class="bar"><span class="ttl">pistol-mayhem</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/pistol-mayhem.jpg" alt="Pistol Mayhem weapon trail and explosion" loading="lazy" class="on"><img src="assets/pm-portal.jpg" alt="Pistol Mayhem portal, enemies and a crater blasted into the terrain" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
+    <div class="info">
+      <div class="meta"><span class="num">03</span><span class="rule"></span><span>Team of 4</span><span class="dot"></span><span class="stat">Playable build</span></div>
+      <h3>Pistol Mayhem</h3>
+      <p class="tagline">Weapons that react with the world</p>
+      <p class="desc">A Noita-inspired, physics-driven game built on our own custom engine, where weapons interact with the elements in the world, such as water combined with electricity.</p>
+      <p class="role"><b>My role</b> Enemy AI, shaders and rendering. I built the enemy AI and wrote the shaders and rendering for the game.</p>
+      <ul class="pts"><li>Enemy AI built as an object-oriented class hierarchy, with enemy types inheriting shared behaviour from a base class</li><li>Line-of-sight checks so enemies only react to the player when they can see them</li><li>Shaders and rendering for the game&#x27;s visuals</li></ul>
+      
+      <ul class="tags"><li>Custom engine</li><li>C++</li><li>Game AI</li><li>OOP</li><li>Shaders</li><li>Rendering</li></ul>
+      <div class="links"><a class="lnk" href="downloads/Pistol%20Mayhem.zip">Download zip, 2 MB<span class="arr" aria-hidden="true"></span></a><details class="sha"><summary>SHA-256</summary><code>041717cef14c440ddce7b0323c918f53f8ee1611c78f5dae5251e578276b1c2b</code></details></div>
+    </div>
+  </article>
+
+  <article class="feat reveal flip" id="fools-gambit">
+    <div class="term"><div class="bar"><span class="ttl">fools-gambit</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/fools-gambit.jpg" alt="Fool&#x27;s Gambit fight with health bars, a round timer and Fate meters" loading="lazy" class="on"></div></div>
+    <div class="info">
+      <div class="meta"><span class="num">04</span><span class="rule"></span><span>Team project</span><span class="dot"></span><span class="stat">Playable build</span></div>
+      <h3>Fool&#x27;s Gambit</h3>
+      <p class="tagline">A tarot-styled 2D fighter</p>
+      <p class="desc">A 2D fighting game with a hand-drawn, tarot-card style.</p>
+      <p class="role"><b>My role</b> Rendering programmer. I built the game&#x27;s rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
+      <ul class="pts"><li>Rendering in C++ and OpenGL</li><li>Shaders written in GLSL</li><li>Visual effects built on the shader pipeline</li></ul>
+      
+      <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li><li>Shaders</li><li>VFX</li></ul>
+      <div class="links"><a class="lnk" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer<span class="arr" aria-hidden="true"></span></a><details class="sha"><summary>SHA-256</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details></div>
+    </div>
+  </article>
+
+  <article class="feat reveal" id="tanknet">
+    <div class="term"><div class="bar"><span class="ttl">tanknet</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/tanknet-play.jpg" alt="TankNet gameplay with tanks, a Rapid Fire pickup, scoreboard and minimap" loading="lazy" class="on"><img src="assets/tanknet-arena.jpg" alt="TankNet full arena in spectator mode" loading="lazy"><img src="assets/tanknet-lobby.jpg" alt="TankNet lobby with the host and four ready bots" loading="lazy"><img src="assets/tanknet-arch.svg" alt="TankNet network architecture diagram" loading="lazy"><span class="dots"><i></i><i></i><i></i><i></i></span></div></div>
+    <div class="info">
+      <div class="meta"><span class="num">05</span><span class="rule"></span><span>Team of 3</span><span class="dot"></span><span class="stat">Source on GitHub</span></div>
+      <h3>TankNet</h3>
+      <p class="tagline">LAN tank battles with voice chat</p>
+      <p class="desc">A networked real-time multiplayer tank arena in C++17 and SFML, played over LAN with built-in voice chat.</p>
+      
+      <ul class="pts"><li>Server-authoritative design over non-blocking UDP, for up to 6 players</li><li>Custom binary protocol, LAN discovery and 20 Hz state replication on a 60 Hz fixed-timestep server</li><li>Voice chat with the Opus codec and a jitter buffer</li></ul>
+      
+      <ul class="tags"><li>C++17</li><li>SFML</li><li>UDP</li><li>Opus</li><li>Networking</li></ul>
+      <div class="links"><a class="lnk" href="https://github.com/Aybss/csd2160-lan-game">Source<span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </article>
+
+  <article class="feat reveal flip" id="castle">
+    <div class="term"><div class="bar"><span class="ttl">castle</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/castle-1.jpg" alt="C.A.S.T.L.E. agents with hunger, thirst and fatigue bars on a resource-filled map" loading="lazy" class="on"><img src="assets/castle-2.jpg" alt="C.A.S.T.L.E. free camera view of the survival simulation" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
+    <div class="info">
+      <div class="meta"><span class="num">06</span><span class="rule"></span><span>Team of 5</span><span class="dot"></span><span class="stat">Demo</span></div>
+      <h3>Project C.A.S.T.L.E.</h3>
+      <p class="tagline">Impaired agents surviving together</p>
+      <p class="desc">A survival simulation with decentralised, SLAM-style agents that each have a different impairment, built with a C++ backend driving Unity.</p>
+      
+      <ul class="pts"><li>C++ native DLL backend called from Unity through native interop</li><li>Weighted 8-directional A* and a GOAP planner</li><li>Shared fog-of-war memory merged with bitwise operations</li></ul>
+      <details class="more"><summary>More details</summary><ul><li>Procedural maps using Prim&#x27;s MST, Bresenham lines and BFS repair</li></ul></details>
+      <ul class="tags"><li>C++</li><li>Unity</li><li>AI</li><li>Pathfinding</li><li>GOAP</li></ul>
+      <div class="links"><a class="lnk" href="https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw">Demo files<span class="arr" aria-hidden="true"></span></a></div>
+    </div>
+  </article>
+
+  </div>
+
+  <div class="morehead">
+    <div class="eyebrow"><b>ls</b> more</div>
+    <h2>More work.</h2>
+    <p class="sub">Networking, security and parallel computing projects.</p>
+  </div>
+  <div class="minis">
+    <article class="mini reveal" id="udp-transfer">
+      <div class="term"><div class="bar"><span class="ttl">udp-transfer</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/udp-gbn.svg" alt="Go-Back-N sequence diagram with a lost packet, duplicate ACKs, a timeout and retransmission" loading="lazy" class="on"><img src="assets/udp-header.svg" alt="Packet header layout and session flow" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
+      <h3>Reliable File Transfer over UDP</h3>
+      <p class="tagline">Reliable delivery on an unreliable protocol</p>
+      <p class="desc">Clients browse files over TCP, then download them over UDP with Go-Back-N, cumulative ACKs and retransmission, a packed 25-byte header, and one socket serving many sessions.</p>
+      <ul class="tags"><li>C++</li><li>Winsock2</li><li>TCP</li><li>UDP</li></ul>
+      <div class="links"><a class="lnk" href="https://github.com/Aybss/udp-transfer">Source<span class="arr" aria-hidden="true"></span></a></div>
     </article>
-
-    <article class="card" id="blast-arena">
-      <div class="media slideshow"><img src="assets/bomberman.jpg" alt="Blast Arena: gameplay with four players, crates, bombs and power-ups" loading="lazy" class="on"><img src="assets/bomberman-round-over.jpg" alt="Blast Arena: round over screen" loading="lazy"><span class="badge">Networking and Security</span><span class="dots"><i></i><i></i></span></div>
-      <div class="body">
-        <h3>Blast Arena</h3>
-        <div class="meta">C, Cyclone DDS, OpenGL, Team of 2</div>
-        <p>A real-time, distributed and secure Bomberman-style multiplayer simulation for the Low-Level Programming course. Builds on Linux (Ubuntu on WSL) and macOS.</p>
-        <ul><li>Authoritative server at 60 Hz, 30 Hz snapshots, DDS topics with tuned reliability QoS</li><li>Jitter-buffered interpolation: 0 freezes versus 54 to 96 with arrival-time interpolation under 30 to 45 ms jitter</li><li>DDS Security: certificate authentication, encrypted traffic and per-topic access control</li></ul>
-        <details><summary>More details</summary><ul><li>Server rejects inputs that try to control another player, and a one-time join code issues player certificates</li><li>Unit tests for the game rules and interpolation (116 checks)</li><li>AddressSanitizer, UBSan, Valgrind and perf results documented</li></ul></details>
-        <div class="tags"><span class="tag">C</span><span class="tag">Cyclone DDS</span><span class="tag">DDS Security</span><span class="tag">OpenGL</span><span class="tag">Linux and WSL</span><span class="tag">CMake</span></div>
-        <div class="links"><a class="btn" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Source on GitHub</a></div>
-      </div>
+    <article class="mini reveal" id="deepfake-detector">
+      <div class="term"><div class="bar"><span class="ttl">deepfake-detector</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/deepfake-ui.jpg" alt="Deepfake Detector popup and overlay states" loading="lazy" class="on"><img src="assets/deepfake-flow.svg" alt="Deepfake Detector flow diagram" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
+      <h3>Deepfake Detector</h3>
+      <p class="tagline">Flags deepfakes while you browse</p>
+      <p class="desc">A Chrome extension that scans YouTube, Facebook and Twitter videos and shows a verdict overlay. Team of 4 at Temasek Polytechnic. I did the design, the UI and UX prototype, and the Deepware API integration.</p>
+      <ul class="tags"><li>JavaScript</li><li>Chrome Extensions</li><li>REST APIs</li></ul>
+      <div class="links"></div>
     </article>
-
-    <article class="card" id="pistol-mayhem">
-      <div class="media slideshow"><img src="assets/pistol-mayhem.jpg" alt="Pistol Mayhem: weapon trail and explosion" loading="lazy" class="on"><img src="assets/pm-portal.jpg" alt="Pistol Mayhem: a purple portal, enemies and a crater blasted into the terrain" loading="lazy"><span class="badge">AI and Graphics</span><span class="dots"><i></i><i></i></span></div>
-      <div class="body">
-        <h3>Pistol Mayhem</h3>
-        <div class="meta">Custom engine, Team of 4</div>
-        <p>A Noita-inspired, physics-driven game where weapons interact with the elements in the world, such as water combined with electricity.</p>
-        <p class="role"><b>My role:</b> enemy AI, shaders and rendering. I built the enemy AI and wrote the shaders and rendering for the game.</p>
-        <ul><li>Enemy AI built as an object-oriented class hierarchy, with enemy types inheriting shared behaviour from a base class</li><li>Line-of-sight checks so enemies only react to the player when they can see them</li><li>Shaders and rendering for the game's visuals</li></ul>
-        <div class="tags"><span class="tag">Custom engine</span><span class="tag">Game AI</span><span class="tag">OOP</span><span class="tag">Shaders</span><span class="tag">Rendering</span><span class="tag">Physics</span></div>
-        <div class="links"><a class="btn primary" href="downloads/Pistol%20Mayhem.zip">Download (zip, 2 MB)</a><details class="sha"><summary>SHA-256</summary><code>041717cef14c440ddce7b0323c918f53f8ee1611c78f5dae5251e578276b1c2b</code></details></div>
-      </div>
-    </article>
-
-    <article class="card" id="fools-gambit">
-      <div class="media slideshow"><img src="assets/fools-gambit.jpg" alt="Fool's Gambit: fight with health bars, a round timer and Fate meters" loading="lazy" class="on"><span class="badge">Graphics</span></div>
-      <div class="body">
-        <h3>Fool's Gambit</h3>
-        <div class="meta">C++, OpenGL, GLSL</div>
-        <p>A 2D fighting game with a hand-drawn, tarot-card style.</p>
-        <p class="role"><b>My role:</b> rendering programmer. I built the game's rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
-        <ul><li>Rendering in C++ and OpenGL</li><li>Shaders written in GLSL</li><li>Visual effects built on the shader pipeline</li></ul>
-        <div class="tags"><span class="tag">C++</span><span class="tag">OpenGL</span><span class="tag">GLSL</span><span class="tag">Shaders</span><span class="tag">VFX</span></div>
-        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer</a><details class="sha"><summary>SHA-256</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details></div>
-      </div>
-    </article>
-
-    <article class="card" id="tanknet">
-      <div class="media slideshow"><img src="assets/tanknet-play.jpg" alt="TankNet gameplay: tanks, a Rapid Fire pickup, scoreboard and minimap" loading="lazy" class="on"><img src="assets/tanknet-arena.jpg" alt="TankNet full arena in spectator mode after the player is destroyed" loading="lazy"><img src="assets/tanknet-lobby.jpg" alt="TankNet lobby with the host and four ready bots" loading="lazy"><img src="assets/tanknet-arch.svg" alt="TankNet network architecture diagram: game server, four clients, input and state packets, voice relay and LAN discovery" loading="lazy"><span class="dots"><i></i><i></i><i></i><i></i></span><span class="badge">Networking</span></div>
-      <div class="body">
-        <h3>TankNet</h3>
-        <div class="meta">C++17, SFML, UDP, Team of 3</div>
-        <p>A networked real-time multiplayer tank arena over LAN, with voice chat.</p>
-        <ul><li>Server-authoritative design over non-blocking UDP, up to 6 clients</li><li>Custom binary protocol, LAN discovery, 20 Hz state replication</li><li>VoIP with the Opus codec and a jitter buffer</li></ul>
-        <details><summary>More details</summary><ul><li>Deterministic 60 Hz fixed-timestep server logic</li></ul></details>
-        <div class="tags"><span class="tag">C++</span><span class="tag">UDP</span><span class="tag">Opus</span><span class="tag">Networking</span></div>
-        <div class="links"><a class="btn" href="https://github.com/Aybss/csd2160-lan-game">Source on GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="card" id="castle">
-      <div class="media slideshow"><img src="assets/castle-1.jpg" alt="Project C.A.S.T.L.E.: agents with hunger, thirst and fatigue bars on a resource-filled map" loading="lazy" class="on"><img src="assets/castle-2.jpg" alt="Project C.A.S.T.L.E.: free camera view of the survival simulation" loading="lazy"><span class="badge">AI and Simulation</span><span class="dots"><i></i><i></i></span></div>
-      <div class="body">
-        <h3>Project C.A.S.T.L.E.</h3>
-        <div class="meta">C++, Unity, Team of 5</div>
-        <p>A survival simulation with decentralised, SLAM-style agents that have different impairments.</p>
-        <ul><li>C++ native DLL backend called from Unity through native interop</li><li>Weighted 8-directional A* and a GOAP planner</li><li>Shared fog-of-war memory merged with bitwise operations</li></ul>
-        <details><summary>More details</summary><ul><li>Procedural maps using Prim's MST, Bresenham lines and BFS repair</li></ul></details>
-        <div class="tags"><span class="tag">C++</span><span class="tag">AI</span><span class="tag">Pathfinding</span><span class="tag">Unity</span></div>
-        <div class="links"><a class="btn" href="https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw">Demo files</a></div>
-      </div>
-    </article>
-
-    <article class="card" id="udp-transfer">
-      <div class="media slideshow"><img src="assets/udp-gbn.svg" alt="Go-Back-N sequence diagram with a lost packet, duplicate ACKs, a timeout and retransmission" loading="lazy" class="on"><img src="assets/udp-header.svg" alt="25-byte UDP packet header layout and the TCP then UDP session flow" loading="lazy"><span class="badge">Networking</span><span class="dots"><i></i><i></i></span></div>
-      <div class="body">
-        <h3>Reliable File Transfer over UDP</h3>
-        <div class="meta">C++, Winsock2, TCP and UDP</div>
-        <p>A client-server file transfer system: clients browse files over TCP, then download them over UDP with a reliability protocol built on top.</p>
-        <ul><li>Go-Back-N sliding window with cumulative ACKs, timeouts and retransmission</li><li>Packed 25-byte packet header in network byte order, with session IDs so one UDP socket serves many transfers</li><li>Up to 16 concurrent TCP clients and simultaneous downloads, served by a task queue</li></ul>
-        <div class="tags"><span class="tag">C++</span><span class="tag">TCP</span><span class="tag">UDP</span><span class="tag">Reliability protocols</span><span class="tag">Multithreading</span></div>
-        <div class="links"><a class="btn" href="https://github.com/Aybss/udp-transfer">Source on GitHub</a></div>
-      </div>
-    </article>
-
-    <article class="card" id="deepfake-detector">
-      <div class="media slideshow"><img src="assets/deepfake-ui.jpg" alt="Deepfake Detector popup and the overlay's scanning, clean and detected states" loading="lazy" class="on"><img src="assets/deepfake-flow.svg" alt="Deepfake Detector flow: tab watcher, page script, Deepware API and overlay" loading="lazy"><span class="badge">Security and Web</span><span class="dots"><i></i><i></i></span></div>
-      <div class="body">
-        <h3>Deepfake Detector</h3>
-        <div class="meta">JavaScript, Chrome Extension (MV3), Team of 4</div>
-        <p>A browser extension that automatically scans videos on YouTube, Facebook and Twitter for deepfaked content and shows the result in an on-page overlay. Built for a Security Technology and Innovation project at Temasek Polytechnic (2021).</p>
-        <p class="role"><b>My role:</b> design and the UI and UX prototype, and integrating the Deepware scanning API.</p>
-        <ul><li>Background service worker watches tab changes and detects supported video pages</li><li>Content script sends the video to the Deepware scanning API and polls for the report</li><li>Draggable overlay with a loading state and a per-model result table, plus an on and off switch in the popup</li></ul>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chrome Extensions</span><span class="tag">REST APIs</span><span class="tag">Deepfake detection</span></div>
-      </div>
-    </article>
-
-    <article class="card" id="mp-ache">
-      <div class="media slideshow"><img src="assets/mpache-arch.svg" alt="MP-ACHE architecture: keygen, clients encrypting inputs, cloud computing on ciphertexts with MPI, and decryption" loading="lazy" class="on"><span class="badge">Security and Parallelism</span></div>
-      <div class="body">
-        <h3>MP-ACHE</h3>
-        <div class="meta">C, Python, MPI and OpenMP, Team of 2</div>
-        <p>A research extension on arithmetic-circuit homomorphic encryption: computing on encrypted data in the cloud, sped up with parallel processing.</p>
-        <ul><li>32, 64 and 128-bit encrypted computations parallelised with MPI</li><li>OpenMP and MPI code paths integrated into one system using Paramiko SSH</li><li>Separate keygen, client and cloud roles, so the cloud never sees plaintext</li></ul>
-        <div class="tags"><span class="tag">C</span><span class="tag">Python</span><span class="tag">MPI</span><span class="tag">OpenMP</span><span class="tag">Homomorphic encryption</span></div>
-        <div class="links"><a class="btn" href="https://github.com/Aybss/MP-ACHE">Source on GitHub</a></div>
-      </div>
+    <article class="mini reveal" id="mp-ache">
+      <div class="term"><div class="bar"><span class="ttl">mp-ache</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/mpache-arch.svg" alt="MP-ACHE architecture diagram" loading="lazy" class="on"></div></div>
+      <h3>MP-ACHE</h3>
+      <p class="tagline">Compute on data you cannot read</p>
+      <p class="desc">A research extension on homomorphic encryption. 32, 64 and 128-bit encrypted computations parallelised with MPI, with OpenMP and MPI joined through Paramiko SSH. Team of 2.</p>
+      <ul class="tags"><li>C</li><li>Python</li><li>MPI</li><li>OpenMP</li></ul>
+      <div class="links"><a class="lnk" href="https://github.com/Aybss/MP-ACHE">Source<span class="arr" aria-hidden="true"></span></a></div>
     </article>
   </div>
-  <div class="note"><b>Running the downloads:</b> they are unsigned Windows programs, so Windows SmartScreen may warn you. You can compare the SHA-256 value on each card with the downloaded file (<code>certutil -hashfile file SHA256</code>) before running it.</div>
+  <p class="note">The downloads are unsigned Windows programs, so Windows SmartScreen may warn you. You can compare the SHA-256 value under each download with the file you get by running <code>certutil -hashfile file SHA256</code> before you open it.</p>
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <p class="sub">What I work with, from coursework and projects.</p>
-  <div class="cols">
-    <div><h3>Languages</h3><ul><li>C++ (C++17)</li><li>C</li><li>Python</li><li>C#, HLSL, GLSL, Lua</li></ul></div>
-    <div><h3>Networking</h3><ul><li>UDP and TCP</li><li>Cyclone DDS (publish and subscribe, QoS)</li><li>Custom binary protocols</li><li>State replication, jitter buffers, VoIP (Opus)</li></ul></div>
-    <div><h3>Systems</h3><ul><li>Multithreading</li><li>Profiling (perf) and optimisation</li><li>AddressSanitizer, UBSan, Valgrind</li><li>CMake, Git, Linux and WSL builds</li></ul></div>
-    <div><h3>Simulation and graphics</h3><ul><li>OpenGL, GLSL shaders</li><li>A*, GOAP, path planning</li><li>Procedural generation</li><li>Unity, ECS architecture</li></ul></div>
-    <div><h3>Security</h3><ul><li>DDS Security (certificates, access control)</li><li>Diploma in Cybersecurity and Digital Forensics</li><li>Vulnerability management reviews</li><li>Third-party risk reviews</li></ul></div>
-  </div>
+  <div class="eyebrow"><b>cat</b> skills</div>
+  <h2>What I work with.</h2>
+  <p class="sub">From coursework and projects.</p>
+  <div class="cols"><div class="reveal"><h3>Languages</h3><ul><li>C++ (C++17)</li><li>C</li><li>Python</li><li>C#, HLSL, GLSL, Lua</li></ul></div><div class="reveal"><h3>Networking</h3><ul><li>UDP and TCP</li><li>Cyclone DDS, publish and subscribe, QoS</li><li>Custom binary protocols</li><li>State replication, jitter buffers, VoIP with Opus</li></ul></div><div class="reveal"><h3>Systems</h3><ul><li>Multithreading</li><li>Profiling with perf and optimisation</li><li>AddressSanitizer, UBSan, Valgrind</li><li>CMake, Git, Linux and WSL builds</li></ul></div><div class="reveal"><h3>Simulation and graphics</h3><ul><li>OpenGL and GLSL shaders</li><li>A*, GOAP, path planning</li><li>Procedural generation</li><li>Unity, ECS architecture</li></ul></div><div class="reveal"><h3>Security</h3><ul><li>DDS Security, certificates, access control</li><li>Diploma in Cybersecurity and Digital Forensics</li><li>Vulnerability management reviews</li><li>Third-party risk reviews</li></ul></div></div>
 </div></section>
 
 <section id="background"><div class="wrap">
-  <h2>Background</h2>
-  <ul class="timeline">
-    <li><b>BSc Computer Science in Real-Time Interactive Simulation</b>, DigiPen Institute of Technology Singapore (SIT), Sep 2024 to present.</li>
-    <li><b>Temporary Staff</b>, BGC Group, placed at Republic Polytechnic, Apr 2022 to Jun 2022. Processed around 7,000 bursary applications and income documents, calculated per capita and gross monthly household income, and answered student emails.</li>
-    <li><b>IT Audit Intern</b>, UOB Kay Hian, Sep 2021 to Feb 2022. Wrote up issues with risk ratings and recommendations, and followed up on remediation.</li>
-    <li><b>Diploma in Cybersecurity and Digital Forensics</b>, Temasek Polytechnic, 2019 to 2022.</li>
-    <li><b>Volunteer</b>, Willing Hearts, 2017.</li>
+  <div class="eyebrow"><b>history</b></div>
+  <h2>Background.</h2>
+  <ul class="hist">
+    <li class="reveal"><span class="when">2024 to now</span><div><h3>BSc Computer Science in Real-Time Interactive Simulation</h3><p class="org">DigiPen Institute of Technology Singapore, Singapore Institute of Technology</p></div></li>
+    <li class="reveal"><span class="when">Apr 2022 to Jun 2022</span><div><h3>Temporary Staff</h3><p class="org">BGC Group, placed at Republic Polytechnic</p><p>Processed around 7,000 bursary applications and income documents, calculated per capita and gross monthly household income, and answered student emails.</p></div></li>
+    <li class="reveal"><span class="when">Sep 2021 to Feb 2022</span><div><h3>IT Audit Intern</h3><p class="org">UOB Kay Hian</p><p>Wrote up issues with risk ratings and recommendations, and followed up on remediation.</p></div></li>
+    <li class="reveal"><span class="when">2019 to 2022</span><div><h3>Diploma in Cybersecurity and Digital Forensics</h3><p class="org">Temasek Polytechnic</p></div></li>
+    <li class="reveal"><span class="when">2017</span><div><h3>Volunteer</h3><p class="org">Willing Hearts</p></div></li>
   </ul>
 </div></section>
 </main>
-<div class="lightbox" id="lb" role="dialog" aria-label="Enlarged view"><img alt=""><video muted loop playsinline controls></video></div>
 
 <footer id="contact"><div class="wrap">
-  <h2>Contact</h2>
-  <p>The best ways to reach me are <a href="https://www.linkedin.com/in/ayob-yantzen">LinkedIn</a> and <a href="https://github.com/Aybss">GitHub</a>.</p>
-  <p>2026 Ayob Yantzen</p>
+  <div class="ftop">
+    <div><a class="brand" href="#top"><span class="u">ayob</span><span class="h">yantzen</span></a><p>Software engineer in Singapore, focused on systems, networking and real-time simulation.</p></div>
+    <nav aria-label="Footer sections"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a></nav>
+    <nav aria-label="Profiles"><a href="https://github.com/Aybss">GitHub</a><a href="https://www.linkedin.com/in/ayob-yantzen">LinkedIn</a></nav>
+  </div>
+  <div class="fbot"><span>2026 Ayob Yantzen</span><span>Hand-written HTML and CSS, no frameworks</span></div>
 </div></footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-label="Enlarged view"><img alt=""><video muted loop playsinline controls></video></div>
+
 <script>
+document.documentElement.classList.add('js');
 document.querySelectorAll('.slideshow').forEach(function(box){
-  var imgs=box.querySelectorAll('img'),i=0,t;
+  var imgs=box.querySelectorAll('img'),dots=box.querySelectorAll('.dots i'),i=0,t;
+  if(dots[0])dots[0].classList.add('on');
   if(imgs.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var dots=box.querySelectorAll('.dots i');if(dots[0])dots[0].classList.add('on');
-  function next(){imgs[i].classList.remove('on');if(dots[i])dots[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');if(dots[i])dots[i].classList.add('on');}
-  function start(){t=setInterval(next,3500);}
-  box.closest('.card').addEventListener('mouseenter',function(){clearInterval(t);});
-  box.closest('.card').addEventListener('mouseleave',start);
+  function next(){imgs[i].classList.remove('on');dots[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');dots[i].classList.add('on');}
+  function start(){t=setInterval(next,3800);}
+  var host=box.closest('.feat,.mini');
+  host.addEventListener('mouseenter',function(){clearInterval(t);});
+  host.addEventListener('mouseleave',start);
   start();
 });
 var lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbVid=lb.querySelector('video');
 function closeLb(){lb.classList.remove('open');lbVid.pause();}
-document.querySelectorAll('.media.slideshow,.media.video').forEach(function(m){
+document.querySelectorAll('.shot').forEach(function(m){
   m.addEventListener('click',function(){
     var v=m.querySelector('video');
     if(v){lbImg.style.display='none';lbVid.style.display='';lbVid.src=v.currentSrc||v.src;lbVid.currentTime=v.currentTime;lbVid.play();}
@@ -294,6 +381,17 @@ document.querySelectorAll('.media.slideshow,.media.video').forEach(function(m){
 });
 lb.addEventListener('click',function(e){if(e.target!==lbVid)closeLb();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+var hdr=document.querySelector('header.nav'),secs=['projects','skills','background'].map(function(id){return document.getElementById(id);}),navs=document.querySelectorAll('nav.main a');
+function onScroll(){
+  hdr.classList.toggle('scrolled',scrollY>10);
+  var cur=-1;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<innerHeight*.35)cur=k;});
+  navs.forEach(function(a,k){a.classList.toggle('on',k===cur);});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
 </body>
 </html>

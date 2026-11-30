@@ -1,0 +1,169 @@
+import html
+E=html.escape
+REL="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/"
+
+featured=[
+dict(slug="spellwright",team="Team of 8",status="Playable build",title="Spellwright",
+ tagline="Every run is a new dungeon",
+ desc="A first-person spell-building roguelike prototype made in Unity 6. Every run takes place in a newly generated, multi-floor dungeon.",
+ role="Level generation programmer. I owned the generator that builds every dungeon, keeps it playable, and dresses it so it looks hand-made.",
+ bullets=["Grid-based room placement with rotated prefabs, door-socket hallways and rule-placed special rooms",
+          "Multi-floor dungeons joined by planned ramps",
+          "Validation pass so every room and the boss are reachable, with connector rooms and seed retries"],
+ more=["Designer-safe settings for Max Rooms and Max Hallway Length, with safe minimums so the player and enemies always fit",
+       "Data-driven wall dressing that designers tune without code. It places props, tints, lights and decals, keeps doorways clear, and follows the level seed",
+       "Tiled hallway walls instead of one stretched piece, which fixed distorted textures in long corridors",
+       "Combat room gates that drop over doorways on entry and stay shut until every enemy is defeated",
+       "Special room contents rotate with their room, with hub spawn and return portals in every special room"],
+ tags=["Unity 6","C#","Procedural generation","NavMesh","ScriptableObjects"],
+ video=("spellwright-reel.mp4","spellwright-reel-poster.jpg","Spellwright generator clips showing generated dungeons, one to five floors, quadrant themes, special rooms, the start room hub, the door frame fix and a seed retry"),
+ links=[("Download installer",REL+"GAM300_M3_Team02_Spellwright_Installer.exe",True)],
+ sha="1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01"),
+dict(slug="blast-arena",team="Team of 2",status="Source on GitHub",title="Blast Arena",
+ tagline="Secure real-time multiplayer over DDS",
+ desc="A real-time, distributed and secure Bomberman-style multiplayer simulation in C for the Low-Level Programming course. Builds on Linux (Ubuntu on WSL) and macOS.",
+ role=None,
+ bullets=["Authoritative server at 60 Hz with 30 Hz snapshots over DDS topics with tuned reliability QoS",
+          "Jitter-buffered interpolation with 0 freezes, versus 54 to 96 with arrival-time interpolation under 30 to 45 ms of jitter",
+          "DDS Security with certificate authentication, encrypted traffic and per-topic access control"],
+ more=["The server rejects inputs that try to control another player, and a one-time join code issues player certificates",
+       "Unit tests for the game rules and interpolation (116 checks)",
+       "AddressSanitizer, UBSan, Valgrind and perf results documented"],
+ tags=["C","Cyclone DDS","DDS Security","OpenGL","Linux and WSL","CMake"],
+ imgs=[("bomberman.jpg","Blast Arena gameplay with four players, crates, bombs and power-ups"),("bomberman-round-over.jpg","Blast Arena round over screen")],
+ links=[("Source","https://github.com/Aybss/csd3116-teamproject-bomberman",True)]),
+dict(slug="pistol-mayhem",team="Team of 4",status="Playable build",title="Pistol Mayhem",
+ tagline="Weapons that react with the world",
+ desc="A Noita-inspired, physics-driven game built on our own custom engine, where weapons interact with the elements in the world, such as water combined with electricity.",
+ role="Enemy AI, shaders and rendering. I built the enemy AI and wrote the shaders and rendering for the game.",
+ bullets=["Enemy AI built as an object-oriented class hierarchy, with enemy types inheriting shared behaviour from a base class",
+          "Line-of-sight checks so enemies only react to the player when they can see them",
+          "Shaders and rendering for the game's visuals"],
+ tags=["Custom engine","C++","Game AI","OOP","Shaders","Rendering"],
+ imgs=[("pistol-mayhem.jpg","Pistol Mayhem weapon trail and explosion"),("pm-portal.jpg","Pistol Mayhem portal, enemies and a crater blasted into the terrain")],
+ links=[("Download zip, 2 MB","downloads/Pistol%20Mayhem.zip",True)],
+ sha="041717cef14c440ddce7b0323c918f53f8ee1611c78f5dae5251e578276b1c2b"),
+dict(slug="fools-gambit",team="Team project",status="Playable build",title="Fool's Gambit",
+ tagline="A tarot-styled 2D fighter",
+ desc="A 2D fighting game with a hand-drawn, tarot-card style.",
+ role="Rendering programmer. I built the game's rendering in OpenGL and C++, and wrote the shaders and visual effects.",
+ bullets=["Rendering in C++ and OpenGL","Shaders written in GLSL","Visual effects built on the shader pipeline"],
+ tags=["C++","OpenGL","GLSL","Shaders","VFX"],
+ imgs=[("fools-gambit.jpg","Fool's Gambit fight with health bars, a round timer and Fate meters")],
+ links=[("Download installer",REL+"Fools_Gambit_Setup.exe",True)],
+ sha="f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057"),
+dict(slug="tanknet",team="Team of 3",status="Source on GitHub",title="TankNet",
+ tagline="LAN tank battles with voice chat",
+ desc="A networked real-time multiplayer tank arena in C++17 and SFML, played over LAN with built-in voice chat.",
+ role=None,
+ bullets=["Server-authoritative design over non-blocking UDP, for up to 6 players",
+          "Custom binary protocol, LAN discovery and 20 Hz state replication on a 60 Hz fixed-timestep server",
+          "Voice chat with the Opus codec and a jitter buffer"],
+ tags=["C++17","SFML","UDP","Opus","Networking"],
+ imgs=[("tanknet-play.jpg","TankNet gameplay with tanks, a Rapid Fire pickup, scoreboard and minimap"),("tanknet-arena.jpg","TankNet full arena in spectator mode"),("tanknet-lobby.jpg","TankNet lobby with the host and four ready bots"),("tanknet-arch.svg","TankNet network architecture diagram")],
+ links=[("Source","https://github.com/Aybss/csd2160-lan-game",True)]),
+dict(slug="castle",team="Team of 5",status="Demo",title="Project C.A.S.T.L.E.",
+ tagline="Impaired agents surviving together",
+ desc="A survival simulation with decentralised, SLAM-style agents that each have a different impairment, built with a C++ backend driving Unity.",
+ role=None,
+ bullets=["C++ native DLL backend called from Unity through native interop",
+          "Weighted 8-directional A* and a GOAP planner",
+          "Shared fog-of-war memory merged with bitwise operations"],
+ more=["Procedural maps using Prim's MST, Bresenham lines and BFS repair"],
+ tags=["C++","Unity","AI","Pathfinding","GOAP"],
+ imgs=[("castle-1.jpg","C.A.S.T.L.E. agents with hunger, thirst and fatigue bars on a resource-filled map"),("castle-2.jpg","C.A.S.T.L.E. free camera view of the survival simulation")],
+ links=[("Demo files","https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw",True)]),
+]
+more=[
+dict(slug="udp-transfer",title="Reliable File Transfer over UDP",tagline="Reliable delivery on an unreliable protocol",
+ desc="Clients browse files over TCP, then download them over UDP with Go-Back-N, cumulative ACKs and retransmission, a packed 25-byte header, and one socket serving many sessions.",
+ tags=["C++","Winsock2","TCP","UDP"],
+ imgs=[("udp-gbn.svg","Go-Back-N sequence diagram with a lost packet, duplicate ACKs, a timeout and retransmission"),("udp-header.svg","Packet header layout and session flow")],
+ links=[("Source","https://github.com/Aybss/udp-transfer")]),
+dict(slug="deepfake-detector",title="Deepfake Detector",tagline="Flags deepfakes while you browse",
+ desc="A Chrome extension that scans YouTube, Facebook and Twitter videos and shows a verdict overlay. Team of 4 at Temasek Polytechnic. I did the design, the UI and UX prototype, and the Deepware API integration.",
+ tags=["JavaScript","Chrome Extensions","REST APIs"],
+ imgs=[("deepfake-ui.jpg","Deepfake Detector popup and overlay states"),("deepfake-flow.svg","Deepfake Detector flow diagram")],
+ links=[]),
+dict(slug="mp-ache",title="MP-ACHE",tagline="Compute on data you cannot read",
+ desc="A research extension on homomorphic encryption. 32, 64 and 128-bit encrypted computations parallelised with MPI, with OpenMP and MPI joined through Paramiko SSH. Team of 2.",
+ tags=["C","Python","MPI","OpenMP"],
+ imgs=[("mpache-arch.svg","MP-ACHE architecture diagram")],
+ links=[("Source","https://github.com/Aybss/MP-ACHE")]),
+]
+
+def media(p):
+    if p.get("video"):
+        v,poster,alt=p["video"]
+        inner=f'<video src="assets/{v}" poster="assets/{poster}" autoplay muted loop playsinline preload="metadata" aria-label="{E(alt)}"></video>'
+        cls="shot video"
+    else:
+        inner="".join(f'<img src="assets/{f}" alt="{E(a)}" loading="lazy"{" class=\"on\"" if i==0 else ""}>' for i,(f,a) in enumerate(p["imgs"]))
+        cls="shot slideshow"
+        if len(p["imgs"])>1: inner+='<span class="dots">'+'<i></i>'*len(p["imgs"])+'</span>'
+    return f'''<div class="term"><div class="bar"><span class="ttl">{p["slug"]}</span><span class="win"><i></i><i></i><i></i></span></div><div class="{cls}">{inner}</div></div>'''
+
+def links(p):
+    out=""
+    for l in p.get("links",[]):
+        out+=f'<a class="lnk" href="{l[1]}">{E(l[0])}<span class="arr" aria-hidden="true"></span></a>'
+    if p.get("sha"):
+        out+=f'<details class="sha"><summary>SHA-256</summary><code>{p["sha"]}</code></details>'
+    return out
+
+rows=""
+for n,p in enumerate(featured,1):
+    lis="".join(f"<li>{E(b)}</li>" for b in p["bullets"])
+    moreh=""
+    if p.get("more"):
+        moreh='<details class="more"><summary>More details</summary><ul>'+"".join(f"<li>{E(b)}</li>" for b in p["more"])+"</ul></details>"
+    roleh=f'<p class="role"><b>My role</b> {E(p["role"])}</p>' if p.get("role") else ""
+    rows+=f'''
+  <article class="feat reveal{" flip" if n%2==0 else ""}" id="{p["slug"]}">
+    {media(p)}
+    <div class="info">
+      <div class="meta"><span class="num">{n:02d}</span><span class="rule"></span><span>{E(p["team"])}</span><span class="dot"></span><span class="stat">{E(p["status"])}</span></div>
+      <h3>{E(p["title"])}</h3>
+      <p class="tagline">{E(p["tagline"])}</p>
+      <p class="desc">{E(p["desc"])}</p>
+      {roleh}
+      <ul class="pts">{lis}</ul>
+      {moreh}
+      <ul class="tags">{"".join(f"<li>{E(t)}</li>" for t in p["tags"])}</ul>
+      <div class="links">{links(p)}</div>
+    </div>
+  </article>
+'''
+cards=""
+for p in more:
+    cards+=f'''
+    <article class="mini reveal" id="{p["slug"]}">
+      {media(p)}
+      <h3>{E(p["title"])}</h3>
+      <p class="tagline">{E(p["tagline"])}</p>
+      <p class="desc">{E(p["desc"])}</p>
+      <ul class="tags">{"".join(f"<li>{E(t)}</li>" for t in p["tags"])}</ul>
+      <div class="links">{links(p)}</div>
+    </article>'''
+
+history=[
+("2024 to now","BSc Computer Science in Real-Time Interactive Simulation","DigiPen Institute of Technology Singapore, Singapore Institute of Technology",None),
+("Apr 2022 to Jun 2022","Temporary Staff","BGC Group, placed at Republic Polytechnic","Processed around 7,000 bursary applications and income documents, calculated per capita and gross monthly household income, and answered student emails."),
+("Sep 2021 to Feb 2022","IT Audit Intern","UOB Kay Hian","Wrote up issues with risk ratings and recommendations, and followed up on remediation."),
+("2019 to 2022","Diploma in Cybersecurity and Digital Forensics","Temasek Polytechnic",None),
+("2017","Volunteer","Willing Hearts",None),
+]
+hist="".join(f'''
+    <li class="reveal"><span class="when">{E(w)}</span><div><h3>{E(t)}</h3><p class="org">{E(o)}</p>{f"<p>{E(d)}</p>" if d else ""}</div></li>''' for w,t,o,d in history)
+
+skills=[("Languages",["C++ (C++17)","C","Python","C#, HLSL, GLSL, Lua"]),
+("Networking",["UDP and TCP","Cyclone DDS, publish and subscribe, QoS","Custom binary protocols","State replication, jitter buffers, VoIP with Opus"]),
+("Systems",["Multithreading","Profiling with perf and optimisation","AddressSanitizer, UBSan, Valgrind","CMake, Git, Linux and WSL builds"]),
+("Simulation and graphics",["OpenGL and GLSL shaders","A*, GOAP, path planning","Procedural generation","Unity, ECS architecture"]),
+("Security",["DDS Security, certificates, access control","Diploma in Cybersecurity and Digital Forensics","Vulnerability management reviews","Third-party risk reviews"])]
+sk="".join(f'<div class="reveal"><h3>{E(h)}</h3><ul>{"".join(f"<li>{E(i)}</li>" for i in items)}</ul></div>' for h,items in skills)
+
+page=open("tools/template.html").read()
+page=page.replace("{{ROWS}}",rows).replace("{{CARDS}}",cards).replace("{{HIST}}",hist).replace("{{SKILLS}}",sk)
+open("index.html","w").write(page)
+print("ok",len(page))
