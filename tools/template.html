@@ -160,6 +160,17 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
 .fbot{display:flex;justify-content:space-between;padding-top:1.4rem;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
 
 
+
+/* background animations */
+.heroband{position:relative;overflow:hidden}
+.heroband .hero{position:relative;z-index:1}
+#maze{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.4;
+  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 65% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 75% 85% at 65% 50%,#000 30%,transparent 85%)}
+.lifeband{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.lifeband>section,.lifeband>footer{position:relative;z-index:1;background:transparent}
+#life{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;opacity:.35;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 60%);mask-image:linear-gradient(to bottom,transparent 0,#000 60%)}
+
 /* custom cursor */
 .cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .25s}
 .cur-dot{width:.45rem;height:.45rem;margin:-.225rem 0 0 -.225rem;background:var(--green);box-shadow:0 0 .6rem var(--green)}
@@ -203,15 +214,17 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
 </div></header>
 
 <main id="main">
+<div class="heroband"><canvas id="maze" aria-hidden="true"></canvas>
 <div class="wrap hero" id="top">
   <div>
     <div class="eyebrow"><b>whoami</b></div>
-    <div class="status"><span class="pulse"></span>Open to IWSP placements, May 2027 to Apr 2028</div>
+    <div class="status"><span class="pulse"></span>Open to internship, May 2027 to Apr 2028</div>
     <h1>I build fast, <em>networked</em>, real-time software.</h1>
     <p class="lead"><span>BSc Computer Science in Real-Time Interactive Simulation at DigiPen Singapore, Singapore Institute of Technology</span><span>Diploma in Cybersecurity and Digital Forensics from Temasek Polytechnic</span></p>
     <div class="btns"><a class="btn primary" href="#projects">See my projects</a><a class="btn" href="https://github.com/Aybss">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ayob-yantzen">LinkedIn</a></div>
   </div>
   <div class="portrait"><img src="assets/ayob.jpg" alt="Photo of Ayob Yantzen"></div>
+</div>
 </div>
 
 <section id="projects"><div class="wrap">
@@ -238,13 +251,16 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
   <div class="cols">{{SKILLS}}</div>
 </div></section>
 
+</main>
+<div class="lifeband"><canvas id="life" aria-hidden="true"></canvas>
 <section id="background"><div class="wrap">
   <div class="eyebrow"><b>history</b></div>
   <h2>Background.</h2>
   <ul class="hist">{{HIST}}
   </ul>
 </div></section>
-</main>
+
+
 
 <footer id="contact"><div class="wrap">
   <div class="ftop">
@@ -254,6 +270,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
   </div>
   <div class="fbot"><span>2026 Ayob Yantzen</span><span>Hand-written HTML and CSS, no frameworks</span></div>
 </div></footer>
+</div>
 
 <div class="cur-ring" aria-hidden="true"><span>VIEW</span></div><div class="cur-dot" aria-hidden="true"></div>
 <div class="lightbox" id="lb" role="dialog" aria-label="Enlarged view"><img alt=""><video muted loop playsinline controls></video></div>
@@ -308,6 +325,99 @@ if('IntersectionObserver' in window){
     ring.style.transform='translate('+rx+'px,'+ry+'px)'+(ring.classList.contains('down')?' scale(.8)':'');
     requestAnimationFrame(loop);
   })();
+})();
+
+/* hero: maze carved with randomized Prim's algorithm */
+(function(){
+  var cv=document.getElementById('maze');if(!cv)return;var cx=cv.getContext('2d');
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var C=26,W,H,cols,rows,inMaze,front,inFront,edges,done,hold,fade,visible=true,dpr=Math.min(devicePixelRatio||1,2);
+  function idx(x,y){return y*cols+x;}
+  function reset(){
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    cols=Math.ceil(W/C);rows=Math.ceil(H/C);inMaze=new Uint8Array(cols*rows);inFront=new Uint8Array(cols*rows);front=[];edges=[];done=false;hold=0;fade=1;
+    var s=idx((cols*0.65)|0,(rows/2)|0);add(s);
+  }
+  function nb(i){var x=i%cols,y=(i/cols)|0,r=[];if(x>0)r.push(i-1);if(x<cols-1)r.push(i+1);if(y>0)r.push(i-cols);if(y<rows-1)r.push(i+cols);return r;}
+  function add(i){inMaze[i]=1;nb(i).forEach(function(n){if(!inMaze[n]&&!inFront[n]){inFront[n]=1;front.push(n);}});}
+  function step(n){
+    for(var k=0;k<n&&front.length;k++){
+      var j=(Math.random()*front.length)|0,c=front[j];front[j]=front[front.length-1];front.pop();inFront[c]=0;
+      var opts=nb(c).filter(function(m){return inMaze[m];});var p=opts[(Math.random()*opts.length)|0];
+      edges.push([p,c]);add(c);
+    }
+    if(!front.length)done=true;
+  }
+  function pt(i){return[(i%cols)*C+C/2,((i/cols)|0)*C+C/2];}
+  function draw(){
+    cx.clearRect(0,0,W,H);cx.globalAlpha=fade;
+    cx.strokeStyle='rgba(138,226,52,.28)';cx.lineWidth=C*0.34;cx.lineCap='square';cx.beginPath();
+    for(var e=0;e<edges.length;e++){var a=pt(edges[e][0]),b=pt(edges[e][1]);cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);}
+    cx.stroke();
+    cx.fillStyle='rgba(52,226,226,.55)';
+    for(var f=0;f<front.length;f++){var q=pt(front[f]);cx.fillRect(q[0]-1.5,q[1]-1.5,3,3);}
+    var tail=edges.slice(-6);cx.fillStyle='rgba(138,226,52,.9)';
+    tail.forEach(function(e){var q=pt(e[1]);cx.fillRect(q[0]-3,q[1]-3,6,6);});
+    cx.globalAlpha=1;
+  }
+  function tick(){
+    if(visible&&!document.hidden){
+      if(!done)step(Math.max(1,(cols*rows/1800)|0));
+      else if(hold<180)hold++;
+      else{fade-=.02;if(fade<=0)reset();}
+      draw();
+    }
+    requestAnimationFrame(tick);
+  }
+  reset();
+  if(still){while(!done)step(500);draw();return;}
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(cv);
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(reset,250);});
+  tick();
+})();
+
+/* bottom: Conway's Game of Life, cursor seeds new cells */
+(function(){
+  var cv=document.getElementById('life');if(!cv)return;var cx=cv.getContext('2d');
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var S=11,W,H,cols,rows,a,b,age,visible=false,last=0,quiet=0,dpr=Math.min(devicePixelRatio||1,2);
+  function reset(){
+    W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    cols=Math.ceil(W/S);rows=Math.ceil(H/S);a=new Uint8Array(cols*rows);b=new Uint8Array(cols*rows);age=new Uint8Array(cols*rows);
+    for(var i=0;i<a.length;i++)a[i]=Math.random()<.16?1:0;
+    for(var g=0;g<6;g++)glider((Math.random()*cols)|0,(Math.random()*rows)|0);
+  }
+  function set(x,y){x=(x+cols)%cols;y=(y+rows)%rows;a[y*cols+x]=1;}
+  function glider(x,y){[[1,0],[2,1],[0,2],[1,2],[2,2]].forEach(function(p){set(x+p[0],y+p[1]);});}
+  function step(){
+    var changes=0,pop=0;
+    for(var y=0;y<rows;y++){var ym=((y-1+rows)%rows)*cols,y0=y*cols,yp=((y+1)%rows)*cols;
+      for(var x=0;x<cols;x++){var xm=(x-1+cols)%cols,xp=(x+1)%cols;
+        var n=a[ym+xm]+a[ym+x]+a[ym+xp]+a[y0+xm]+a[y0+xp]+a[yp+xm]+a[yp+x]+a[yp+xp],i=y0+x,v=a[i];
+        var nv=(n===3||(v&&n===2))?1:0;b[i]=nv;if(nv!==v)changes++;pop+=nv;age[i]=nv?Math.min(age[i]+1,40):0;}}
+    var t=a;a=b;b=t;
+    if(changes<cols*rows*0.002||pop<cols*rows*0.02)quiet++;else quiet=0;
+    if(quiet>20){for(var g=0;g<10;g++)glider((Math.random()*cols)|0,(Math.random()*rows)|0);quiet=0;}
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<a.length;i++)if(a[i]){
+      var x=(i%cols)*S,y=((i/cols)|0)*S,fresh=age[i]<3;
+      cx.fillStyle=fresh?'rgba(138,226,52,.55)':'rgba(138,226,52,.18)';cx.fillRect(x+1,y+1,S-2,S-2);}
+  }
+  function tick(t){
+    if(visible&&!document.hidden&&t-last>130){step();draw();last=t;}
+    requestAnimationFrame(tick);
+  }
+  reset();draw();
+  if(still)return;
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(cv);
+  cv.parentElement.addEventListener('mousemove',function(e){
+    var r=cv.getBoundingClientRect(),x=((e.clientX-r.left)/S)|0,y=((e.clientY-r.top)/S)|0;
+    if(Math.random()<.35)glider(x,y);else{set(x,y);set(x+1,y);set(x,y+1);}
+  });
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){reset();draw();},250);});
+  requestAnimationFrame(tick);
 })();
 var hdr=document.querySelector('header.nav'),secs=['projects','skills','background'].map(function(id){return document.getElementById(id);}),navs=document.querySelectorAll('nav.main a');
 function onScroll(){
