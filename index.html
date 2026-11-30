@@ -213,6 +213,43 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
 .snd.on .bars i:nth-child(2){animation-delay:.2s}.snd.on .bars i:nth-child(3){animation-delay:.4s}.snd.on .bars i:nth-child(4){animation-delay:.6s}
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
 
+
+/* key numbers */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:0 0 1.1rem}
+.stats div{border:1px solid var(--line2);border-radius:.5rem;padding:.6rem .75rem;background:var(--bg2)}
+.stats b{display:block;font-family:var(--mono);font-size:1.25rem;font-weight:700;color:var(--green);line-height:1.2}
+.stats span{display:block;font-size:.74rem;color:var(--muted);line-height:1.35;margin-top:.15rem}
+.stats.big{margin:2.5rem 0}
+.stats.big b{font-size:2rem}
+.stats.big span{font-size:.85rem}
+/* deep dive page */
+.deep{padding:2.5rem 0 4rem}
+.deep .wrap{width:min(90vw,58rem)}
+.back{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.back:hover{color:var(--green)}
+.arr.l{transform:rotate(-135deg)}
+.dhead{margin:2rem 0 0}
+.dhead h1{font-size:clamp(2.4rem,4vw,3.4rem);margin:.8rem 0 .3rem}
+.dhead .lead{margin:1rem 0 1.4rem;max-width:none}
+.dsec{padding:3rem 0 0;border:0}
+.dsec h2{font-size:1.7rem;margin:0 0 1rem}
+.dsec p{color:var(--muted);margin:0 0 1rem}
+figure{margin:1.5rem 0;border:1px solid var(--line2);border-radius:.6rem;overflow:hidden;background:#0a0c0f}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{font-size:.8rem;color:var(--dim);padding:.6rem .9rem;border-top:1px solid var(--line)}
+.tablewrap{overflow-x:auto;margin:0 0 1.2rem;border:1px solid var(--line2);border-radius:.5rem}
+.tablewrap table{border-collapse:collapse;width:100%;font-size:.85rem}
+.tablewrap th,.tablewrap td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tablewrap th{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--green);font-weight:500;background:var(--bg2)}
+.tablewrap td{color:var(--muted)}
+.tablewrap td.g{color:var(--green);font-family:var(--mono)}
+.tablewrap tr:last-child td{border-bottom:0}
+.steps{margin:0 0 1rem;padding-left:1.3rem;color:var(--muted)}
+.steps li{margin:.45rem 0;padding-left:.3rem}
+.steps li::marker{color:var(--green);font-family:var(--mono)}
+.links.end{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+.deepbtn{display:inline-flex}
+
 /* custom cursor */
 .cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .25s}
 .cur-dot{width:.45rem;height:.45rem;margin:-.225rem 0 0 -.225rem;background:var(--green);box-shadow:0 0 .6rem var(--green)}
@@ -272,8 +309,8 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="#top"><span class="u">ayob</span><span class="h">yantzen</span><span class="cursor" aria-hidden="true"></span></a>
-  <nav class="main" aria-label="Sections"><a href="#projects"><span>01</span>projects</a><a href="#skills"><span>02</span>skills</a><a href="#background"><span>03</span>background</a></nav>
+  <a class="brand" href="/#top"><span class="u">ayob</span><span class="h">yantzen</span><span class="cursor" aria-hidden="true"></span></a>
+  <nav class="main" aria-label="Sections"><a href="/#projects"><span>01</span>projects</a><a href="/#skills"><span>02</span>skills</a><a href="/#background"><span>03</span>background</a></nav>
   <div class="right"><button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Play calm background music"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl">sound off</span></button><a class="t" href="https://github.com/Aybss">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ayob-yantzen">Get in touch</a></div>
 </div></header>
 
@@ -302,6 +339,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="meta"><span class="num">01</span><span class="rule"></span><span>Team of 8</span><span class="dot"></span><span class="stat">Playable build</span></div>
       <h3>Spellwright</h3>
       <p class="tagline">Every run is a new dungeon</p>
+      <div class="stats"><div><b>5</b><span>floors in one dungeon</span></div><div><b>4</b><span>special room types placed by rules</span></div><div><b>1 seed</b><span>rebuilds the exact same level</span></div></div>
       <p class="desc">A first-person spell-building roguelike prototype made in Unity 6. Every run takes place in a newly generated, multi-floor dungeon.</p>
       <p class="role"><b>My role</b> Level generation programmer. I owned the generator that builds every dungeon, keeps it playable, and dresses it so it looks hand-made.</p>
       <ul class="pts"><li>Grid-based room placement with rotated prefabs, door-socket hallways and rule-placed special rooms</li><li>Multi-floor dungeons joined by planned ramps</li><li>Validation pass so every room and the boss are reachable, with connector rooms and seed retries</li></ul>
@@ -317,12 +355,13 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="meta"><span class="num">02</span><span class="rule"></span><span>Team of 2</span><span class="dot"></span><span class="stat">Source on GitHub</span></div>
       <h3>Blast Arena</h3>
       <p class="tagline">Secure real-time multiplayer over DDS (Data Distribution Service)</p>
+      <div class="stats"><div><b>0.3%</b><span>idle server CPU, from 198%</span></div><div><b>0</b><span>freezes at 45 ms jitter, from 96</span></div><div><b>116</b><span>automated checks</span></div></div>
       <p class="desc">A real-time, distributed and secure Bomberman-style multiplayer simulation in C for the Low-Level Programming course. Builds on Linux (Ubuntu on Windows Subsystem for Linux) and macOS.</p>
       
       <ul class="pts"><li>Authoritative server at 60 Hz with 30 Hz snapshots over DDS publish and subscribe topics, with tuned Quality of Service (QoS) reliability settings</li><li>Jitter-buffered interpolation with 0 freezes, versus 54 to 96 with arrival-time interpolation under 30 to 45 ms of jitter</li><li>DDS Security with certificate authentication, encrypted traffic and per-topic access control</li></ul>
       <details class="more"><summary>More details</summary><ul><li>The server rejects inputs that try to control another player, and a one-time join code issues player certificates</li><li>Unit tests for the game rules and interpolation (116 checks)</li><li>Memory and correctness checks with AddressSanitizer, UndefinedBehaviorSanitizer (UBSan) and Valgrind, plus perf profiling, all documented</li></ul></details>
       <ul class="tags"><li>C</li><li>Cyclone DDS</li><li>DDS Security</li><li>OpenGL</li><li>Linux and WSL</li><li>CMake</li></ul>
-      <div class="links"><a class="lnk" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Source<span class="arr" aria-hidden="true"></span></a></div>
+      <div class="links"><a class="lnk" href="/projects/blast-arena/">Read the deep dive<span class="arr" aria-hidden="true"></span></a><a class="lnk" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Source<span class="arr" aria-hidden="true"></span></a></div>
     </div>
   </article>
 
@@ -332,6 +371,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="meta"><span class="num">03</span><span class="rule"></span><span>Team of 4</span><span class="dot"></span><span class="stat">Playable build</span></div>
       <h3>Pistol Mayhem</h3>
       <p class="tagline">Weapons that react with the world</p>
+      
       <p class="desc">A Noita-inspired, physics-driven game built on our own custom engine, where weapons interact with the elements in the world, such as water combined with electricity.</p>
       <p class="role"><b>My role</b> Enemy AI, shaders and rendering. I built the enemy AI and wrote the shaders and rendering for the game.</p>
       <ul class="pts"><li>Enemy AI built with object-oriented programming (OOP) as a class hierarchy, with enemy types inheriting shared behaviour from a base class</li><li>Line-of-sight checks so enemies only react to the player when they can see them</li><li>Shaders and rendering for the game&#x27;s visuals</li></ul>
@@ -347,6 +387,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="meta"><span class="num">04</span><span class="rule"></span><span>Team project</span><span class="dot"></span><span class="stat">Playable build</span></div>
       <h3>Fool&#x27;s Gambit</h3>
       <p class="tagline">A tarot-styled 2D fighter</p>
+      
       <p class="desc">A 2D fighting game with a hand-drawn, tarot-card style.</p>
       <p class="role"><b>My role</b> Rendering programmer. I built the game&#x27;s rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
       <ul class="pts"><li>Rendering in C++ and OpenGL</li><li>Shaders written in GLSL (OpenGL Shading Language)</li><li>Visual effects (VFX) built on the shader pipeline</li></ul>
@@ -362,6 +403,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="meta"><span class="num">05</span><span class="rule"></span><span>Team of 3</span><span class="dot"></span><span class="stat">Source on GitHub</span></div>
       <h3>TankNet</h3>
       <p class="tagline">LAN tank battles with voice chat</p>
+      <div class="stats"><div><b>6</b><span>players per match</span></div><div><b>60 Hz</b><span>server simulation</span></div><div><b>20 Hz</b><span>state updates to clients</span></div></div>
       <p class="desc">A networked real-time multiplayer tank arena in C++17 and SFML (Simple and Fast Multimedia Library), played over a local area network (LAN) with built-in voice chat.</p>
       
       <ul class="pts"><li>Server-authoritative design over non-blocking UDP (User Datagram Protocol), for up to 6 players</li><li>Custom binary protocol, LAN discovery and 20 Hz state replication on a 60 Hz fixed-timestep server</li><li>Voice chat with the Opus codec and a jitter buffer</li></ul>
@@ -377,6 +419,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="meta"><span class="num">06</span><span class="rule"></span><span>Team of 5</span><span class="dot"></span><span class="stat">Demo</span></div>
       <h3>Project C.A.S.T.L.E.</h3>
       <p class="tagline">Constrained Agents&#x27; Survival, Traversal, and Localized Engineering</p>
+      <div class="stats"><div><b>3</b><span>agent types with different impairments</span></div><div><b>6</b><span>ranked survival goals</span></div><div><b>C++</b><span>backend for GOAP and A*</span></div></div>
       <p class="desc">How do agents with different abilities work together toward one goal? Three agents, each seeing the world through its own impairment, survive in a generated forest maze and build a house together.</p>
       
       <ul class="pts"><li>Goal-Oriented Action Planning (GOAP), where each agent chains small actions into a plan to reach a goal. The planner runs A* search over possible world states, with goals ranked thirst, hunger, fatigue, deliver, gather, explore</li><li>SLAM (Simultaneous Localization and Mapping) style sharing, where agents build their own maps as they explore and merge them with a bitwise merge when they meet</li><li>GOAP and A* pathfinding run in an unmanaged C++ backend that Unity calls into, keeping CPU cost low</li></ul>
@@ -398,6 +441,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="term"><div class="bar"><span class="ttl">udp-transfer</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/udp-gbn.svg?v=a7c0adab" alt="Go-Back-N sequence diagram with a lost packet, duplicate ACKs, a timeout and retransmission" loading="lazy" class="on"><img src="assets/udp-header.svg?v=0b159f63" alt="Packet header layout and session flow" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
       <h3>Reliable File Transfer over UDP</h3>
       <p class="tagline">Reliable delivery on an unreliable protocol</p>
+      <div class="stats"><div><b>25 B</b><span>packet header</span></div><div><b>64</b><span>packets in flight</span></div><div><b>16</b><span>clients at once</span></div></div>
       <p class="desc">Clients browse files over TCP (Transmission Control Protocol), then download them over UDP (User Datagram Protocol) made reliable with Go-Back-N, a sliding window that resends from the first lost packet. It uses cumulative acknowledgements (ACKs), a packed 25-byte header, and one socket serving many sessions.</p>
       <ul class="tags"><li>C++</li><li>Winsock2</li><li>TCP</li><li>UDP</li></ul>
       <div class="links"><a class="lnk" href="https://github.com/Aybss/udp-transfer">Source<span class="arr" aria-hidden="true"></span></a></div>
@@ -406,6 +450,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="term"><div class="bar"><span class="ttl">deepfake-detector</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/deepfake-ui.jpg?v=ff5b12f0" alt="Deepfake Detector popup and overlay states" loading="lazy" class="on"><img src="assets/deepfake-flow.svg?v=635c4531" alt="Deepfake Detector flow diagram" loading="lazy"><span class="dots"><i></i><i></i></span></div></div>
       <h3>Deepfake Detector</h3>
       <p class="tagline">Flags deepfakes while you browse</p>
+      <div class="stats"><div><b>3</b><span>sites scanned</span></div><div><b>3</b><span>overlay result states</span></div></div>
       <p class="desc">A Chrome extension that scans YouTube, Facebook and Twitter videos and shows a verdict overlay. Team of 4 at Temasek Polytechnic. I did the design, the user interface (UI) and user experience (UX) prototype, and the Deepware API (Application Programming Interface) integration.</p>
       <ul class="tags"><li>JavaScript</li><li>Chrome Extensions</li><li>REST APIs</li></ul>
       <div class="links"></div>
@@ -414,6 +459,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
       <div class="term"><div class="bar"><span class="ttl">mp-ache</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot slideshow"><img src="assets/mpache-arch.svg?v=05fe9c00" alt="MP-ACHE architecture diagram" loading="lazy" class="on"></div></div>
       <h3>MP-ACHE</h3>
       <p class="tagline">Compute on data you cannot read</p>
+      <div class="stats"><div><b>3</b><span>key sizes, 32 to 128 bit</span></div><div><b>2</b><span>parallel models, MPI and OpenMP</span></div></div>
       <p class="desc">MP-ACHE stands for Major Project, Arithmetic Circuit Homomorphic Encryption. A research extension that speeds up encrypted computing with parallel processing. 32, 64 and 128-bit encrypted computations parallelised with MPI (Message Passing Interface), with the OpenMP (Open Multi-Processing) and MPI versions joined through Paramiko SSH (Secure Shell). Team of 2.</p>
       <ul class="tags"><li>C</li><li>Python</li><li>MPI</li><li>OpenMP</li></ul>
       <div class="links"><a class="lnk" href="https://github.com/Aybss/MP-ACHE">Source<span class="arr" aria-hidden="true"></span></a></div>
@@ -448,8 +494,8 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
 
 <footer id="contact"><div class="wrap">
   <div class="ftop">
-    <div><a class="brand" href="#top"><span class="u">ayob</span><span class="h">yantzen</span></a><p>Computer Science student in Singapore, focused on systems, networking and real-time simulation.</p></div>
-    <nav aria-label="Footer sections"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#background">Background</a></nav>
+    <div><a class="brand" href="/#top"><span class="u">ayob</span><span class="h">yantzen</span></a><p>Computer Science student in Singapore, focused on systems, networking and real-time simulation.</p></div>
+    <nav aria-label="Footer sections"><a href="/#projects">Projects</a><a href="/#skills">Skills</a><a href="/#background">Background</a></nav>
     <nav aria-label="Profiles"><a href="https://github.com/Aybss">GitHub</a><a href="https://www.linkedin.com/in/ayob-yantzen">LinkedIn</a><a href="https://www.kaggle.com/ayobyantzen">Kaggle</a></nav>
   </div>
   <div class="fbot"><span>2026 Ayob Yantzen</span><span>Hand-written HTML and CSS, no frameworks</span></div>
@@ -474,6 +520,7 @@ document.querySelectorAll('.slideshow').forEach(function(box){
 });
 var lb=document.getElementById('lb'),lbImg=lb.querySelector('img'),lbVid=lb.querySelector('video');
 function closeLb(){lb.classList.remove('open');lbVid.pause();}
+document.querySelectorAll('figure img').forEach(function(im){im.addEventListener('click',function(){lbVid.style.display='none';lbImg.style.display='';lbImg.src=im.src;lbImg.alt=im.alt;lb.classList.add('open');});});
 document.querySelectorAll('.shot').forEach(function(m){
   m.addEventListener('click',function(){
     var v=m.querySelector('video');
@@ -501,8 +548,8 @@ if('IntersectionObserver' in window){
   addEventListener('mouseup',function(){ring.classList.remove('down');});
   document.addEventListener('mouseover',function(e){
     var t=e.target;
-    var v=!!t.closest('.shot');ring.classList.toggle('view',v);dot.classList.toggle('hide',v);
-    ring.classList.toggle('link',!t.closest('.shot')&&!!t.closest('a,button,summary,.lightbox'));
+    var v=!!t.closest('.shot,figure');ring.classList.toggle('view',v);dot.classList.toggle('hide',v);
+    ring.classList.toggle('link',!t.closest('.shot,figure')&&!!t.closest('a,button,summary,.lightbox'));
   });
   (function loop(){
     var k=still?1:.18;rx+=(mx-rx)*k;ry+=(my-ry)*k;
@@ -668,7 +715,7 @@ if('IntersectionObserver' in window){
   });
   document.addEventListener('visibilitychange',function(){if(!ctx)return;if(document.hidden)ctx.suspend();else if(playing)ctx.resume();});
 })();
-var hdr=document.querySelector('header.nav'),secs=['projects','skills','background'].map(function(id){return document.getElementById(id);}),navs=document.querySelectorAll('nav.main a');
+var hdr=document.querySelector('header.nav'),secs=['projects','skills','background'].map(function(id){return document.getElementById(id);}).filter(Boolean),navs=document.querySelectorAll('nav.main a');
 function onScroll(){
   hdr.classList.toggle('scrolled',scrollY>10);
   var cur=-1;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<innerHeight*.35)cur=k;});

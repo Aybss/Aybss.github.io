@@ -3,7 +3,7 @@ E=html.escape
 REL="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/"
 
 featured=[
-dict(slug="spellwright",steps=True,team="Team of 8",status="Playable build",title="Spellwright",
+dict(slug="spellwright",steps=True,stats=[("5","floors in one dungeon"),("4","special room types placed by rules"),("1 seed","rebuilds the exact same level")],team="Team of 8",status="Playable build",title="Spellwright",
  tagline="Every run is a new dungeon",
  desc="A first-person spell-building roguelike prototype made in Unity 6. Every run takes place in a newly generated, multi-floor dungeon.",
  role="Level generation programmer. I owned the generator that builds every dungeon, keeps it playable, and dresses it so it looks hand-made.",
@@ -22,7 +22,7 @@ dict(slug="spellwright",steps=True,team="Team of 8",status="Playable build",titl
  video=("spellwright-reel.mp4","spellwright-reel-poster.jpg","Spellwright generator clips showing generated dungeons, one to five floors, quadrant themes, special rooms, the start room hub, the door frame fix and a seed retry"),
  links=[("Download installer",REL+"GAM300_M3_Team02_Spellwright_Installer.exe",True)],
  sha="1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01"),
-dict(slug="blast-arena",team="Team of 2",status="Source on GitHub",title="Blast Arena",
+dict(slug="blast-arena",stats=[("0.3%","idle server CPU, from 198%"),("0","freezes at 45 ms jitter, from 96"),("116","automated checks")],deep="/projects/blast-arena/",team="Team of 2",status="Source on GitHub",title="Blast Arena",
  tagline="Secure real-time multiplayer over DDS (Data Distribution Service)",
  desc="A real-time, distributed and secure Bomberman-style multiplayer simulation in C for the Low-Level Programming course. Builds on Linux (Ubuntu on Windows Subsystem for Linux) and macOS.",
  role=None,
@@ -55,7 +55,7 @@ dict(slug="fools-gambit",team="Team project",status="Playable build",title="Fool
  video=("fools-gambit-reel.mp4","fools-gambit-poster.jpg","Fool's Gambit gameplay from two matches, with attacks, hit effects, falling pillars and the round timer"),
  links=[("Download installer",REL+"Fools_Gambit_Setup.exe",True)],
  sha="f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057"),
-dict(slug="tanknet",team="Team of 3",status="Source on GitHub",title="TankNet",
+dict(slug="tanknet",stats=[("6","players per match"),("60 Hz","server simulation"),("20 Hz","state updates to clients")],team="Team of 3",status="Source on GitHub",title="TankNet",
  tagline="LAN tank battles with voice chat",
  desc="A networked real-time multiplayer tank arena in C++17 and SFML (Simple and Fast Multimedia Library), played over a local area network (LAN) with built-in voice chat.",
  role=None,
@@ -65,7 +65,7 @@ dict(slug="tanknet",team="Team of 3",status="Source on GitHub",title="TankNet",
  tags=["C++17","SFML","UDP","Opus","Networking"],
  video=("tanknet-reel.mp4","tanknet-poster.jpg","TankNet footage showing the lobby with bots, a match with pickups and a round-over slow-motion replay, and the tank skin shop"),
  links=[("Source","https://github.com/Aybss/csd2160-lan-game",True)]),
-dict(slug="castle",team="Team of 5",status="Demo",title="Project C.A.S.T.L.E.",
+dict(slug="castle",stats=[("3","agent types with different impairments"),("6","ranked survival goals"),("C++","backend for GOAP and A*")],team="Team of 5",status="Demo",title="Project C.A.S.T.L.E.",
  tagline="Constrained Agents' Survival, Traversal, and Localized Engineering",
  desc="How do agents with different abilities work together toward one goal? Three agents, each seeing the world through its own impairment, survive in a generated forest maze and build a house together.",
  role=None,
@@ -82,17 +82,17 @@ dict(slug="castle",team="Team of 5",status="Demo",title="Project C.A.S.T.L.E.",
  links=[("Demo files","https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw",True)]),
 ]
 more=[
-dict(slug="udp-transfer",title="Reliable File Transfer over UDP",tagline="Reliable delivery on an unreliable protocol",
+dict(slug="udp-transfer",stats=[("25 B","packet header"),("64","packets in flight"),("16","clients at once")],title="Reliable File Transfer over UDP",tagline="Reliable delivery on an unreliable protocol",
  desc="Clients browse files over TCP (Transmission Control Protocol), then download them over UDP (User Datagram Protocol) made reliable with Go-Back-N, a sliding window that resends from the first lost packet. It uses cumulative acknowledgements (ACKs), a packed 25-byte header, and one socket serving many sessions.",
  tags=["C++","Winsock2","TCP","UDP"],
  imgs=[("udp-gbn.svg","Go-Back-N sequence diagram with a lost packet, duplicate ACKs, a timeout and retransmission"),("udp-header.svg","Packet header layout and session flow")],
  links=[("Source","https://github.com/Aybss/udp-transfer")]),
-dict(slug="deepfake-detector",title="Deepfake Detector",tagline="Flags deepfakes while you browse",
+dict(slug="deepfake-detector",stats=[("3","sites scanned"),("3","overlay result states")],title="Deepfake Detector",tagline="Flags deepfakes while you browse",
  desc="A Chrome extension that scans YouTube, Facebook and Twitter videos and shows a verdict overlay. Team of 4 at Temasek Polytechnic. I did the design, the user interface (UI) and user experience (UX) prototype, and the Deepware API (Application Programming Interface) integration.",
  tags=["JavaScript","Chrome Extensions","REST APIs"],
  imgs=[("deepfake-ui.jpg","Deepfake Detector popup and overlay states"),("deepfake-flow.svg","Deepfake Detector flow diagram")],
  links=[]),
-dict(slug="mp-ache",title="MP-ACHE",tagline="Compute on data you cannot read",
+dict(slug="mp-ache",stats=[("3","key sizes, 32 to 128 bit"),("2","parallel models, MPI and OpenMP")],title="MP-ACHE",tagline="Compute on data you cannot read",
  desc="MP-ACHE stands for Major Project, Arithmetic Circuit Homomorphic Encryption. A research extension that speeds up encrypted computing with parallel processing. 32, 64 and 128-bit encrypted computations parallelised with MPI (Message Passing Interface), with the OpenMP (Open Multi-Processing) and MPI versions joined through Paramiko SSH (Secure Shell). Team of 2.",
  tags=["C","Python","MPI","OpenMP"],
  imgs=[("mpache-arch.svg","MP-ACHE architecture diagram")],
@@ -110,8 +110,13 @@ def media(p):
         if len(p["imgs"])>1: inner+='<span class="dots">'+'<i></i>'*len(p["imgs"])+'</span>'
     return f'''<div class="term"><div class="bar"><span class="ttl">{p["slug"]}</span><span class="win"><i></i><i></i><i></i></span></div><div class="{cls}">{inner}</div></div>'''
 
+def stath(p):
+    if not p.get("stats"): return ""
+    return '<div class="stats">'+"".join(f'<div><b>{E(n)}</b><span>{E(l)}</span></div>' for n,l in p["stats"])+'</div>'
+
 def links(p):
     out=""
+    if p.get("deep"): out+=f'<a class="lnk" href="{p["deep"]}">Read the deep dive<span class="arr" aria-hidden="true"></span></a>'
     for l in p.get("links",[]):
         out+=f'<a class="lnk" href="{l[1]}">{E(l[0])}<span class="arr" aria-hidden="true"></span></a>'
     if p.get("sha"):
@@ -136,6 +141,7 @@ for n,p in enumerate(featured,1):
       <div class="meta"><span class="num">{n:02d}</span><span class="rule"></span><span>{E(p["team"])}</span><span class="dot"></span><span class="stat">{E(p["status"])}</span></div>
       <h3>{E(p["title"])}</h3>
       <p class="tagline">{E(p["tagline"])}</p>
+      {stath(p)}
       <p class="desc">{E(p["desc"])}</p>
       {roleh}
       <ul class="pts">{lis}</ul>
@@ -152,6 +158,7 @@ for p in more:
       {media(p)}
       <h3>{E(p["title"])}</h3>
       <p class="tagline">{E(p["tagline"])}</p>
+      {stath(p)}
       <p class="desc">{E(p["desc"])}</p>
       <ul class="tags">{"".join(f"<li>{E(t)}</li>" for t in p["tags"])}</ul>
       <div class="links">{links(p)}</div>
@@ -186,4 +193,20 @@ def _bust(m):
     return f"assets/{f}?v={h}"
 page=_re.sub(r'(?<!https://ayobyantzen.com/)assets/([A-Za-z0-9_.\-]+\.(?:mp4|jpg|png|svg))',_bust,page)
 open("index.html","w").write(page)
+# deep dive page for Blast Arena
+import re as _r2
+body=open("tools/blast_body.html").read()
+head_end=page.index("</header>")+len("</header>")
+pre=page[:head_end]
+pre=pre.replace("<title>Ayob Yantzen | Computer Science Student, Networking and Real-Time Simulation</title>","<title>Blast Arena deep dive | Ayob Yantzen</title>")
+pre=pre.replace('<link rel="canonical" href="https://ayobyantzen.com/">','<link rel="canonical" href="https://ayobyantzen.com/projects/blast-arena/">')
+pre=pre.replace('<meta property="og:url" content="https://ayobyantzen.com/">','<meta property="og:url" content="https://ayobyantzen.com/projects/blast-arena/">')
+pre=_r2.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="How Ayob Yantzen and Soh Wei Jie built Blast Arena, a secure real-time multiplayer simulation in C over DDS, with smooth interpolation, low CPU use and DDS Security.">',pre,count=1)
+foot_start=page.index('<footer id="contact">')
+post=page[foot_start:]
+post=post.replace("</footer>\n</div>","</footer>",1)
+deep=pre+"\n"+body+"\n"+post
+deep=_r2.sub(r'(href|src|poster)="(assets/|favicon|apple-touch)',lambda m:f'{m.group(1)}="/{m.group(2)}',deep)
+_os.makedirs("projects/blast-arena",exist_ok=True)
+open("projects/blast-arena/index.html","w").write(deep)
 print("ok",len(page))

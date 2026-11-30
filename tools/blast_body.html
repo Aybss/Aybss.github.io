@@ -1,0 +1,124 @@
+<main id="main" class="deep">
+<div class="wrap">
+  <a class="back" href="/#blast-arena"><span class="arr l" aria-hidden="true"></span>Back to projects</a>
+
+  <header class="dhead">
+    <div class="eyebrow"><b>cat</b> blast-arena</div>
+    <h1>Blast Arena</h1>
+    <p class="tagline">Secure real-time multiplayer over DDS (Data Distribution Service)</p>
+    <p class="lead">A Bomberman-style multiplayer game for 2 to 5 players, written in C on Cyclone DDS, OpenGL and GLFW. It started from the Low-Level Programming course baseline, and we rebuilt it into a server-authoritative, encrypted, smooth-running real-time simulation. Team of 2, with Soh Wei Jie.</p>
+    <ul class="tags"><li>C</li><li>Cyclone DDS</li><li>DDS Security</li><li>OpenGL</li><li>GLFW</li><li>Linux and WSL</li><li>CMake</li></ul>
+    <div class="links"><a class="lnk" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Source on GitHub<span class="arr" aria-hidden="true"></span></a></div>
+  </header>
+
+  <div class="stats big">
+    <div><b>0.3%</b><span>idle server CPU, down from 198% in the baseline</span></div>
+    <div><b>0</b><span>movement freezes at 45 ms of network jitter, down from 96</span></div>
+    <div><b>116</b><span>automated checks across game rules and interpolation</span></div>
+    <div><b>60 Hz</b><span>server simulation, with 30 snapshots a second</span></div>
+  </div>
+
+  <div class="term"><div class="bar"><span class="ttl">blast-arena</span><span class="win"><i></i><i></i><i></i></span></div><div class="shot video"><video src="/assets/blast-arena-reel.mp4" poster="/assets/blast-arena-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Blast Arena gameplay with four players, a round countdown, bombs and round wins"></video></div></div>
+
+  <section class="dsec">
+    <h2>The starting point</h2>
+    <p>The course gave us a working but basic client and server. It had three problems we set out to fix.</p>
+    <ul class="pts">
+      <li>Both programs busy-waited, so an empty server used about two full CPU cores just spinning.</li>
+      <li>Movement depended on when messages happened to arrive, so players froze and then jumped forward, which looks like rubberbanding.</li>
+      <li>There was no security. Anyone on the network could join, read every message, or send fake game state.</li>
+    </ul>
+  </section>
+
+  <section class="dsec">
+    <h2>Architecture</h2>
+    <p>One authoritative server and up to five clients share a single DDS domain. Nobody sends to an address. Each program publishes samples on named topics, and every reader of that topic receives them. Clients only send their keys, and the server decides movement, bombs, explosions and deaths, so a modified client cannot cheat.</p>
+    <figure><img src="/assets/blast/dds-diagram.png" alt="Diagram of the server and clients sharing one DDS domain through five topics" loading="lazy"><figcaption>The five topics and who reads or writes each one.</figcaption></figure>
+    <p>Each topic gets the Quality of Service (QoS) that fits its job.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Topic</th><th>Direction</th><th>QoS</th><th>Why</th></tr>
+      <tr><td>JoinRequest</td><td>client to server</td><td>reliable, keep last 1</td><td>must arrive</td></tr>
+      <tr><td>JoinResponse</td><td>server to clients</td><td>reliable, keep last 1</td><td>each client reads only the reply matching its own random nonce</td></tr>
+      <tr><td>Input</td><td>client to server</td><td>reliable, keep last 1</td><td>only the newest input matters, and disposing it means the player left</td></tr>
+      <tr><td>GameState</td><td>server to clients</td><td>best effort, keep last 1</td><td>a lost snapshot is replaced 33 ms later, so resending would only add lag</td></tr>
+      <tr><td>MapState</td><td>server to clients</td><td>reliable, transient local</td><td>sent only when a tile changes, and late joiners still get the current map</td></tr>
+    </table></div>
+    <p>Neither program busy-waits any more. The server sleeps to an absolute deadline for a steady 60 Hz tick, and both programs block their network thread on a DDS WaitSet until data arrives.</p>
+  </section>
+
+  <section class="dsec">
+    <h2>Smooth movement without rubberbanding</h2>
+    <p>Snapshots leave the server every 33 ms but arrive unevenly, anywhere from 15 to 80 ms apart on WSL. Drawing them as they arrived made players freeze whenever one was late, then jump to catch up. The fix is the approach most real-time games use.</p>
+    <ol class="steps">
+      <li>Keep the last 8 snapshots in a ring buffer, each tagged with its server tick.</li>
+      <li>Estimate the offset between the server clock and the local clock from the fastest arrivals, and adjust it by at most 1 ms per snapshot so corrections are invisible.</li>
+      <li>Draw the world 80 ms in the past, interpolating between the two snapshots around that moment. A late snapshot is not needed yet, so nothing freezes.</li>
+      <li>Draw bombs, flames, the map and the HUD from the same delayed snapshot, so a bomb never appears before the player who dropped it.</li>
+    </ol>
+    <p>Measured with a simulated walk at 60 fps and random delivery jitter.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Jitter</th><th>Before: freezes</th><th>Before: biggest jump</th><th>After: freezes</th><th>After: biggest jump</th></tr>
+      <tr><td>0 to 10 ms</td><td>0</td><td>2.1x a normal step</td><td class="g">0</td><td class="g">1.0x</td></tr>
+      <tr><td>0 to 30 ms</td><td>54</td><td>3.9x</td><td class="g">0</td><td class="g">1.06x</td></tr>
+      <tr><td>0 to 45 ms</td><td>96</td><td>5.1x</td><td class="g">0</td><td class="g">1.12x</td></tr>
+    </table></div>
+    <p>Bomb presses are sent as a counter rather than a pressed flag. With keep last 1, a quick tap between two messages could be overwritten, but a counter cannot lose a press, and a repeated message never drops a second bomb.</p>
+  </section>
+
+  <section class="dsec">
+    <h2>Performance</h2>
+    <div class="stats">
+      <div><b>198%</b><span>baseline server CPU with no players, two threads spinning</span></div>
+      <div><b>0.3%</b><span>our server CPU with no players</span></div>
+    </div>
+    <ul class="pts">
+      <li>Inputs are sent only when keys change, plus a 1 second heartbeat, instead of every 10 ms while a key is held.</li>
+      <li>One GameState message carries every player, and the map has its own topic that is only sent when it changes.</li>
+      <li>The lock is held only for in-memory copies, never across network calls.</li>
+      <li>Messages use fixed-size arrays and bounded strings, so there is no heap allocation per sample.</li>
+      <li>Movement is frame-rate independent, measured in tiles per second.</li>
+    </ul>
+    <figure><img src="/assets/blast/perf-baseline.png" alt="perf stat output for the baseline server showing 1.898 CPUs utilized" loading="lazy"><figcaption>Baseline server under perf stat: about 1.9 CPUs busy doing nothing.</figcaption></figure>
+    <figure><img src="/assets/blast/perf-ours.png" alt="perf stat output for the new server showing 0.007 CPUs utilized" loading="lazy"><figcaption>Our server under the same test: 0.007 CPUs.</figcaption></figure>
+  </section>
+
+  <section class="dsec">
+    <h2>Security</h2>
+    <p>DDS Security adds three layers, turned on with a single config file and no changes to the game code.</p>
+    <figure><img src="/assets/blast/security-diagram.png" alt="Diagram of DDS Security authentication, access control and cryptography, and what an attacker gets" loading="lazy"><figcaption>Authentication, access control and encryption, and what each stops.</figcaption></figure>
+    <div class="tablewrap"><table>
+      <tr><th>Threat</th><th>Protection</th></tr>
+      <tr><td>An unknown program joins the game</td><td>Only participants with a certificate signed by our certificate authority are accepted</td></tr>
+      <tr><td>Someone reads the network traffic</td><td>Discovery and all topic data are encrypted with AES-GCM</td></tr>
+      <tr><td>A client sends a fake map or game state</td><td>Signed permissions only let the server publish game state, map and join replies</td></tr>
+      <tr><td>A valid client controls another player</td><td>Each player slot is bound to the participant that joined, and mismatched inputs are rejected and logged</td></tr>
+      <tr><td>Tampered permission files</td><td>Both files are signed, and DDS refuses to start if a signature fails</td></tr>
+      <tr><td>Malformed messages</td><td>Player ids are bounds-checked, unknown key bits rejected, and names truncated and made printable</td></tr>
+    </table></div>
+    <figure><img src="/assets/blast/access-check.png" alt="access_check tool output showing allowed and denied topic operations and PASS" loading="lazy"><figcaption>An access check tool confirms a client can send input but cannot forge game state, forge the map, or spy on other inputs.</figcaption></figure>
+    <figure><img src="/assets/blast/capture.png" alt="tcpdump captures showing the player name 283 times without security and 0 times with security" loading="lazy"><figcaption>Recorded network traffic: the name Alice appears 283 times without security, and 0 times with it.</figcaption></figure>
+    <p>New players join with a one-time code. The host hands out a player certificate only to someone with the right code, and stops after 20 wrong tries.</p>
+  </section>
+
+  <section class="dsec">
+    <h2>Testing</h2>
+    <ul class="pts">
+      <li>13 tests with 99 checks on the game rules, covering the map, movement, bombs, explosions, chain reactions, power-ups, rounds, timeouts and snapshots.</li>
+      <li>17 checks on interpolation, including reordering, server restart, respawn and the jitter simulation.</li>
+      <li>Every certificate verified with strict OpenSSL checks, an intruder without a certificate shown never joining, and a one-character change to the permissions file shown stopping the server.</li>
+      <li>Builds with AddressSanitizer and UndefinedBehaviorSanitizer, and runs under Valgrind.</li>
+    </ul>
+  </section>
+
+  <section class="dsec">
+    <h2>Known limitations</h2>
+    <ul class="pts">
+      <li>There is no client-side prediction, and the world is drawn 80 ms in the past, so your own player reacts about 100 ms after a key press. That is fine on a LAN.</li>
+      <li>All clients share one certificate authority whose key stays on the host, so the host can sign anything.</li>
+      <li>The join code is about 40 bits, stretched with PBKDF2. Someone recording the exchange could try to guess it offline, which is acceptable for a LAN game but is why a real system would use TLS or a PAKE.</li>
+    </ul>
+  </section>
+
+  <div class="links end"><a class="lnk" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Read the full source and README on GitHub<span class="arr" aria-hidden="true"></span></a><a class="lnk" href="/#projects">See the other projects<span class="arr" aria-hidden="true"></span></a></div>
+</div>
+</main>
