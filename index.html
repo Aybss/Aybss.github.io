@@ -4,53 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayob Yantzen | Software Engineer Portfolio</title>
-<meta name="description" content="Portfolio of Ayob Yantzen, third-year Computer Science (RTIS) student at DigiPen Singapore. C++, networking, systems and real-time simulation.">
+<meta name="description" content="Portfolio of Ayob Yantzen, third-year Computer Science (RTIS) student at DigiPen Singapore. C++, C, networking, security and real-time simulation.">
 <style>
 :root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--text:#e6edf3;--muted:#9aa7b4;--accent:#58d6a7;--accent2:#7aa2ff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* Everything is sized in rem, and the root size grows with the screen width, so the page scales on any desktop size or aspect ratio. */
+html{scroll-behavior:smooth;font-size:clamp(15px,.35vw + 12.5px,26px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
 a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.wrap{width:min(92vw,115rem);margin:0 auto}
 header.nav{position:sticky;top:0;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-.nav strong{letter-spacing:.3px}
-.nav nav a{margin-left:18px;color:var(--muted);font-size:.95rem}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:3.4rem}
+.nav strong{letter-spacing:.02em}
+.nav nav a{margin-left:1.2rem;color:var(--muted);font-size:.95rem}
 .nav nav a:hover{color:var(--text);text-decoration:none}
-.hero{padding-top:84px;padding-bottom:56px}
+.hero{padding:clamp(2.5rem,6vh,5rem) 0 clamp(2rem,5vh,4rem);text-align:center}
+.avatar{width:10.5rem;height:10.5rem;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1.4rem;border:3px solid var(--accent);box-shadow:0 0 0 6px rgba(88,214,167,.12)}
 .eyebrow{font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:.9rem}
-h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;margin:.35em 0}
-.lead{color:var(--muted);max-width:660px;font-size:1.1rem}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:600}
+h1{font-size:clamp(2.1rem,3.6vw,4.2rem);line-height:1.15;margin:.35em 0}
+.lead{color:var(--muted);max-width:56rem;margin:0 auto;font-size:1.1rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem;justify-content:center}
+.btn{display:inline-block;padding:.6rem 1.15rem;border-radius:.5rem;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:600}
 .btn.primary{background:var(--accent);color:#08130f;border-color:var(--accent)}
-.btn:hover{text-decoration:none;filter:brightness(1.1)}
-section{padding:48px 0;border-top:1px solid var(--line)}
-h2{font-size:1.5rem;margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.card.wide{grid-column:1/-1}
-.thumb{height:120px;background:linear-gradient(135deg,#1b2a3a,#14352c);display:flex;align-items:flex-end;padding:12px 16px;font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:.85rem}
-.card .body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{margin:0;font-size:1.15rem}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+section{padding:3rem 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 .4rem}
+.sub{color:var(--muted);margin:0 0 1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.4rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;overflow:hidden;display:flex;flex-direction:column}
+.media{aspect-ratio:16/9;background:linear-gradient(135deg,#1b2a3a,#14352c);position:relative;overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media.plain{display:flex;align-items:flex-end;padding:.8rem 1rem;font-family:ui-monospace,Consolas,monospace;color:var(--accent);font-size:.85rem}
+.card .body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.card h3{margin:0;font-size:1.2rem}
 .card p{margin:0;color:var(--muted);font-size:.97rem}
-.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.links a.btn{padding:7px 14px;font-size:.9rem}
-details{color:var(--muted);font-size:.85rem}
+.card p b.r{color:var(--text)}
+.card ul{margin:0;padding-left:1.15rem;color:var(--muted);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+.tag{font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
+.links a.btn{padding:.45rem .9rem;font-size:.9rem}
+details{color:var(--muted);font-size:.88rem}
 details summary{cursor:pointer}
 code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;word-break:break-all;color:var(--text)}
-.note{background:#1a2230;border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--muted);font-size:.92rem;margin-top:22px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.cols h3{font-size:1rem;margin:0 0 8px;color:var(--accent)}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(18rem,5fr) 7fr}
+.card.wide .medias{display:flex;flex-direction:column;gap:2px;align-self:start}
+
+.card.wide .medias .media{aspect-ratio:16/9;flex:0 0 auto}
+@media(max-width:60rem){.card.wide{grid-template-columns:1fr}}
+.note{background:#1a2230;border:1px solid var(--line);border-radius:.6rem;padding:.8rem 1.1rem;color:var(--muted);font-size:.92rem;margin-top:1.4rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.4rem}
+.cols h3{font-size:1rem;margin:0 0 .5rem;color:var(--accent)}
 .cols ul{list-style:none;margin:0;padding:0;color:var(--muted)}
-.cols li{padding:3px 0}
-.timeline li{margin-bottom:14px}
+.cols li{padding:.15rem 0}
+.timeline{list-style:none;padding:0;margin:1.2rem 0 0;color:var(--muted)}
+.timeline li{margin-bottom:.9rem}
 .timeline b{color:var(--text)}
-footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+footer{padding:2.2rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;text-align:center}
 @media(max-width:560px){.nav nav a:nth-child(n+4){display:none}}
 </style>
 </head>
@@ -60,9 +70,10 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
 
 <main>
 <div class="wrap hero">
+  <img class="avatar" src="assets/ayob.jpg" alt="Photo of Ayob Yantzen">
   <div class="eyebrow">// software engineer · systems · networking</div>
   <h1>I build fast, networked,<br>real-time software.</h1>
-  <p class="lead">I'm Ayob, a third-year Computer Science student at DigiPen Singapore (SIT) who enjoys the low-level side of software: C++, networking, performance and security. I've built a server-authoritative UDP simulation with voice chat, and a C++ AI backend for a Unity survival simulation. I'm looking for an Integrated Work Study Programme placement from May 2027.</p>
+  <p class="lead">I'm Ayob, a third-year Computer Science student at DigiPen Singapore (SIT) who enjoys the low-level side of software: C and C++, networking, performance and security. I've built a secure multiplayer simulation on DDS, a server-authoritative UDP simulation with voice chat, and a C++ AI backend for a Unity survival simulation. I'm looking for an Integrated Work Study Programme placement from May 2027.</p>
   <div class="btns">
     <a class="btn primary" href="#projects">See my projects</a>
     <a class="btn" href="https://github.com/Aybss">GitHub</a>
@@ -75,24 +86,89 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
   <p class="sub">Team and individual work from my degree. Windows builds can be downloaded; they are desktop applications and do not run in the browser.</p>
   <div class="grid">
 
-    <article class="card">
-      <div class="thumb">C++ · Unity · P/Invoke</div>
+    <article class="card wide">
+      <div class="medias"><div class="media"><img src="assets/spellwright.jpg" alt="Spellwright main menu" loading="lazy"></div></div>
       <div class="body">
-        <h3>Project C.A.S.T.L.E.</h3>
-        <p>Survival simulation with decentralised, SLAM-style agents (team of 5, 2026).</p>
+        <h3>Spellwright</h3>
+        <p>A first-person spell-building roguelike prototype (GAM300, Milestone 3, Team 02, team of 8). Every run takes place in a newly generated dungeon. Downloadable Windows build (~58 MB).</p>
+        <p><b class="r">My role:</b> level generation programmer. I owned the generator that builds every dungeon, makes sure it is playable, and dresses it so it looks hand-made.</p>
         <ul>
-          <li>C++ native DLL backend called from Unity via P/Invoke</li>
-          <li>Weighted 8-directional A* and a GOAP planner</li>
-          <li>Shared fog-of-war memory merged with bitwise operations</li>
-          <li>Procedural maps using Prim's MST, Bresenham lines and BFS repair</li>
+          <li><b>Procedural dungeon generator:</b> grid-based room placement with rotated room prefabs, hallways that join rooms only at real door sockets, and special rooms (start, shop, treasure, challenge, boss) placed by rules such as a minimum distance to the boss</li>
+          <li><b>Multi-floor dungeons:</b> floors stacked and connected by planned ramps, with space reserved and rooms forced at both ends, and one-sided ramps removed</li>
+          <li><b>Guaranteed playability:</b> every level is checked so all rooms and the boss are reachable; gaps get connector rooms, and if that fails the generator retries with a new seed</li>
         </ul>
-        <div class="tags"><span class="tag">C++</span><span class="tag">AI</span><span class="tag">Pathfinding</span><span class="tag">Unity</span></div>
-        <div class="links"><a class="btn" href="https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw">Demo files</a></div>
+        <details><summary>More about my work</summary>
+          <ul style="margin-top:.5rem">
+            <li><b>Designer-safe settings:</b> added Max Rooms and Max Hallway Length, and locked settings that could break levels to safe values, such as minimum hallway width and height so the player and enemies always fit</li>
+            <li><b>Wall dressing system:</b> a data-driven profile asset designers tune without code. It places props, wall tints, lights and decals along room walls, keeps doorways clear, and follows the level seed so the same seed always looks the same</li>
+            <li><b>Tiled hallway walls:</b> replaced one stretched wall piece with repeated tiles, fixing distorted textures in long corridors</li>
+            <li><b>Combat room gates:</b> gates drop over every doorway when the player enters a combat room and stay shut until every enemy is defeated</li>
+            <li><b>Room contents and portals:</b> fixed special room contents not rotating with their room, and placed portals at set points in each special room, with the player spawning at the hub and a return portal in every special room</li>
+          </ul>
+          <p style="margin:.7rem 0 .2rem;color:var(--text)"><b>Challenges</b></p>
+          <ul>
+            <li><b>Always-playable random levels:</b> making sure every seed produces a level you can finish, especially across multiple floors, was most of the work. I solved it with a validation pass, connector rooms and seed retries</li>
+            <li><b>Designers versus edge cases:</b> exposing settings to designers meant guarding against values that silently break levels, so limits and safe minimums are built in</li>
+          </ul>
+        </details>
+        <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Procedural generation</span><span class="tag">NavMesh</span><span class="tag">ScriptableObjects</span><span class="tag">Git / LFS</span></div>
+        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer</a></div>
+        <details><summary>Verify the download (SHA-256)</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details>
+      </div>
+    </article>
+
+    <article class="card wide">
+      <div class="medias">
+        <div class="media" style="aspect-ratio:4/3"><img src="assets/bomberman.jpg" alt="Blast Arena gameplay with four players, crates, bombs and power-ups" loading="lazy"></div>
+        <div class="media" style="aspect-ratio:4/3"><img src="assets/bomberman-round-over.jpg" alt="Blast Arena round over screen" loading="lazy"></div>
+      </div>
+      <div class="body">
+        <h3>Blast Arena (CSD3116 team project)</h3>
+        <p>A real-time, distributed and secure Bomberman-style multiplayer simulation written in C, built on Cyclone DDS, OpenGL and GLFW for the Low-Level Programming course. Builds and runs on Linux (Ubuntu on WSL) and macOS.</p>
+        <!-- Add your role here, for example: "My role: ..." -->
+        <ul>
+          <li><b>Networking:</b> one authoritative server at a 60 Hz tick, snapshots at 30 Hz, and DDS topics with tuned reliability (reliable for joins and inputs, best-effort for state, transient-local for the map)</li>
+          <li><b>Smooth movement:</b> a jitter-buffered interpolation system draws the world 80 ms in the past. In a simulated test it removed all freezes (0, versus 54 to 96 with arrival-time interpolation at 30 to 45 ms of jitter)</li>
+          <li><b>Security:</b> DDS Security with certificate authentication, encrypted traffic and per-topic access control; the server rejects inputs that try to control another player; a one-time join code is used to issue player certificates</li>
+          <li><b>Quality:</b> unit tests for the game rules and interpolation (116 checks), and the project documents AddressSanitizer, UBSan, Valgrind and perf results</li>
+        </ul>
+        <div class="tags"><span class="tag">C</span><span class="tag">Cyclone DDS</span><span class="tag">OpenGL</span><span class="tag">GLFW</span><span class="tag">DDS Security</span><span class="tag">Linux / WSL</span><span class="tag">CMake</span></div>
+        <div class="links"><a class="btn" href="https://github.com/Aybss/csd3116-teamproject-bomberman">Source on GitHub</a></div>
       </div>
     </article>
 
     <article class="card">
-      <div class="thumb">C++ · UDP · Opus</div>
+      <div class="media"><img src="assets/pistol-mayhem.jpg" alt="Pistol Mayhem gameplay: a physics sandbox level with a yellow trail and an explosion" loading="lazy"></div>
+      <div class="body">
+        <h3>Pistol Mayhem</h3>
+        <p>A Noita-inspired, physics-driven game where different weapons interact with the elements in the world, such as water combined with electricity. Made on our team's custom engine (Team EggCat Blue). Downloadable Windows build (zip, ~2 MB).</p>
+        <!-- Add your role and what you built here. -->
+        <div class="tags"><span class="tag">Custom engine</span><span class="tag">Physics</span><span class="tag">Windows</span></div>
+        <div class="links"><a class="btn primary" href="downloads/Pistol%20Mayhem.zip">Download (zip)</a></div>
+        <details><summary>Verify the download (SHA-256)</summary><code>041717cef14c440ddce7b0323c918f53f8ee1611c78f5dae5251e578276b1c2b</code></details>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media"><img src="assets/fools-gambit.jpg" alt="Fool's Gambit fight with health bars, a round timer and Fate meters" loading="lazy"></div>
+      <div class="body">
+        <h3>Fool's Gambit</h3>
+        <p>A 2D fighting game with a downloadable Windows build (~223 MB).</p>
+        <p><b class="r">My role:</b> rendering programmer. I built the game's rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
+        <ul>
+          <li>Rendering in <b>C++ and OpenGL</b></li>
+          <li>Shaders written in <b>GLSL</b></li>
+          <li>Visual effects built on the shader pipeline</li>
+        </ul>
+        <!-- Add specifics here: which effects, techniques (batching, post-processing, etc.) and team size. -->
+        <div class="tags"><span class="tag">C++</span><span class="tag">OpenGL</span><span class="tag">GLSL</span><span class="tag">Shaders</span><span class="tag">VFX</span></div>
+        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer</a></div>
+        <details><summary>Verify the download (SHA-256)</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="media plain">C++ · UDP · Opus</div>
       <div class="body">
         <h3>TankNet</h3>
         <p>Networked real-time multiplayer simulation (team of 3, 2025).</p>
@@ -108,25 +184,23 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
     </article>
 
     <article class="card">
-      <div class="thumb">2D fighting game · C++ · OpenGL</div>
+      <div class="media plain">C++ · Unity · P/Invoke</div>
       <div class="body">
-        <h3>Fool's Gambit</h3>
-        <p>A 2D fighting game with a downloadable Windows build (~223 MB).</p>
-        <p><b style="color:var(--text)">My role:</b> rendering programmer. I built the game's rendering in OpenGL and C++, and wrote the shaders and visual effects.</p>
+        <h3>Project C.A.S.T.L.E.</h3>
+        <p>Survival simulation with decentralised, SLAM-style agents (team of 5, 2026).</p>
         <ul>
-          <li>Rendering in <b>C++ and OpenGL</b></li>
-          <li>Shaders written in <b>GLSL</b></li>
-          <li>Visual effects built on the shader pipeline</li>
+          <li>C++ native DLL backend called from Unity via P/Invoke</li>
+          <li>Weighted 8-directional A* and a GOAP planner</li>
+          <li>Shared fog-of-war memory merged with bitwise operations</li>
+          <li>Procedural maps using Prim's MST, Bresenham lines and BFS repair</li>
         </ul>
-        <!-- Add specifics here: which effects, techniques (batching, post-processing, etc.), team size, and a screenshot or video. -->
-        <div class="tags"><span class="tag">C++</span><span class="tag">OpenGL</span><span class="tag">GLSL</span><span class="tag">Shaders</span><span class="tag">VFX</span></div>
-        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/Fools_Gambit_Setup.exe">Download installer</a></div>
-        <details><summary>Verify the download (SHA-256)</summary><code>f66a049a138d0dd136d99c50c00123e2ee442c409d4ea02ef4795450daf24057</code></details>
+        <div class="tags"><span class="tag">C++</span><span class="tag">AI</span><span class="tag">Pathfinding</span><span class="tag">Unity</span></div>
+        <div class="links"><a class="btn" href="https://mega.nz/folder/Y2gxRY5D#5KpCLYMxwmNbxpIgVVjrAw">Demo files</a></div>
       </div>
     </article>
 
     <article class="card">
-      <div class="thumb">C · MPI / OpenMP · security</div>
+      <div class="media plain">C · MPI / OpenMP · security</div>
       <div class="body">
         <h3>MP-ACHE</h3>
         <p>Research extension on homomorphic encryption, exploring parallel processing with MPI or OpenMP.</p>
@@ -135,57 +209,25 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
     </article>
 
-    
-
-    <article class="card wide">
-      <div class="thumb">Spell-building roguelike · Unity 6 · C#</div>
-      <div class="body">
-        <h3>Spellwright</h3>
-        <p>A first-person spell-building roguelike prototype (GAM300, Milestone 3, Team 02, team of 8). Every run takes place in a newly generated dungeon. Downloadable Windows build (~58 MB).</p>
-        <p><b style="color:var(--text)">My role:</b> level generation programmer. I owned the generator that builds every dungeon, makes sure it is playable, and dresses it so it looks hand-made.</p>
-        <ul>
-          <li><b>Procedural dungeon generator:</b> grid-based room placement with rotated room prefabs, hallways that join rooms only at real door sockets, and special rooms (start, shop, treasure, challenge, boss) placed by rules such as a minimum distance to the boss</li>
-          <li><b>Multi-floor dungeons:</b> floors stacked and connected by planned ramps, with space reserved and rooms forced at both ends, and one-sided ramps removed</li>
-          <li><b>Guaranteed playability:</b> every level is checked so all rooms and the boss are reachable; gaps get connector rooms, and if that fails the generator retries with a new seed</li>
-        </ul>
-        <details><summary>More about my work</summary>
-          <ul style="margin-top:8px">
-            <li><b>Designer-safe settings:</b> added Max Rooms and Max Hallway Length, and locked settings that could break levels to safe values, such as minimum hallway width and height so the player and enemies always fit</li>
-            <li><b>Wall dressing system:</b> a data-driven profile asset designers tune without code. It places props, wall tints, lights and decals along room walls, keeps doorways clear, and follows the level seed so the same seed always looks the same</li>
-            <li><b>Tiled hallway walls:</b> replaced one stretched wall piece with repeated tiles, fixing distorted textures in long corridors</li>
-            <li><b>Combat room gates:</b> gates drop over every doorway when the player enters a combat room and stay shut until every enemy is defeated</li>
-            <li><b>Room contents and portals:</b> fixed special room contents not rotating with their room, and placed portals at set points in each special room, with the player spawning at the hub and a return portal in every special room</li>
-          </ul>
-          <p style="margin:10px 0 4px;color:var(--text)"><b>Challenges</b></p>
-          <ul>
-            <li><b>Always-playable random levels:</b> making sure every seed produces a level you can finish, especially across multiple floors, was most of the work. I solved it with a validation pass, connector rooms and seed retries</li>
-            <li><b>Designers versus edge cases:</b> exposing settings to designers meant guarding against values that silently break levels, so limits and safe minimums are built in</li>
-          </ul>
-        </details>
-        <div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Procedural generation</span><span class="tag">NavMesh</span><span class="tag">ScriptableObjects</span><span class="tag">Git / LFS</span></div>
-        <div class="links"><a class="btn primary" href="https://github.com/Aybss/Aybss.github.io/releases/download/v1.0/GAM300_M3_Team02_Spellwright_Installer.exe">Download installer</a></div>
-        <details><summary>Verify the download (SHA-256)</summary><code>1e74715bce743fc0d2bc93d05ec8d8f006f29440120f8f86c6d2aa00ba8bcb01</code></details>
-      </div>
-    </article>
   </div>
-  <div class="note"><b>Running the installers:</b> they are unsigned Windows installers, so Windows SmartScreen may warn you. You can compare the SHA-256 value on each card with the downloaded file (<code>certutil -hashfile file.exe SHA256</code>) before running it.</div>
+  <div class="note"><b>Running the downloads:</b> they are unsigned Windows programs, so Windows SmartScreen may warn you. You can compare the SHA-256 value on each card with the downloaded file (<code>certutil -hashfile file SHA256</code>) before running it.</div>
 </div></section>
 
 <section id="skills"><div class="wrap">
   <h2>Skills</h2>
   <p class="sub">What I work with, from coursework and projects.</p>
   <div class="cols">
-    <div><h3>Languages</h3><ul><li>C++ (C++17)</li><li>Python</li><li>C, C#</li><li>HLSL / GLSL, Lua</li></ul></div>
-    <div><h3>Networking</h3><ul><li>UDP and TCP</li><li>Custom binary protocols</li><li>State replication, jitter buffers</li><li>VoIP (Opus)</li></ul></div>
-    <div><h3>Systems</h3><ul><li>Multithreading</li><li>Profiling and optimisation</li><li>Operating systems, computer networks</li><li>CMake, Git</li></ul></div>
-    <div><h3>Simulation and graphics</h3><ul><li>A*, GOAP, path planning</li><li>OpenGL, ECS architecture</li><li>Collision and rigid-body physics</li><li>Unity</li></ul></div>
-    <div><h3>Security</h3><ul><li>Diploma in Cybersecurity and Digital Forensics</li><li>Vulnerability management reviews</li><li>Third-party risk reviews</li></ul></div>
+    <div><h3>Languages</h3><ul><li>C++ (C++17)</li><li>C</li><li>Python</li><li>C#, HLSL / GLSL, Lua</li></ul></div>
+    <div><h3>Networking</h3><ul><li>UDP and TCP</li><li>Cyclone DDS (publish/subscribe, QoS)</li><li>Custom binary protocols</li><li>State replication, jitter buffers, VoIP (Opus)</li></ul></div>
+    <div><h3>Systems</h3><ul><li>Multithreading</li><li>Profiling (perf) and optimisation</li><li>AddressSanitizer, UBSan, Valgrind</li><li>CMake, Git, Linux / WSL builds</li></ul></div>
+    <div><h3>Simulation and graphics</h3><ul><li>OpenGL, GLSL shaders</li><li>A*, GOAP, path planning</li><li>Procedural generation</li><li>Unity, ECS architecture</li></ul></div>
+    <div><h3>Security</h3><ul><li>DDS Security (certificates, access control)</li><li>Diploma in Cybersecurity and Digital Forensics</li><li>Vulnerability management reviews</li><li>Third-party risk reviews</li></ul></div>
   </div>
 </div></section>
 
 <section id="background"><div class="wrap">
   <h2>Background</h2>
-  <ul class="timeline" style="list-style:none;padding:0;margin:20px 0 0;color:var(--muted)">
+  <ul class="timeline">
     <li><b>BSc Computer Science in Real-Time Interactive Simulation</b>, DigiPen Institute of Technology Singapore (SIT), Sep 2024 to present.</li>
     <li><b>IT Audit Intern</b>, UOB Kay Hian, Sep 2021 to Feb 2022. Wrote up issues with risk ratings and recommendations, and followed up on remediation.</li>
     <li><b>Diploma in Cybersecurity and Digital Forensics</b>, Temasek Polytechnic, 2019 to 2022.</li>
