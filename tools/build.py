@@ -178,5 +178,12 @@ sk="".join(f'<div class="reveal"><h3>{E(h)}</h3><ul>{"".join(f"<li>{i if i.start
 
 page=open("tools/template.html").read()
 page=page.replace("{{ROWS}}",rows).replace("{{CARDS}}",cards).replace("{{HIST}}",hist).replace("{{SKILLS}}",sk)
+import hashlib,re as _re,os as _os
+def _bust(m):
+    f=m.group(1); path=_os.path.join("assets",f)
+    if not _os.path.exists(path): return m.group(0)
+    h=hashlib.md5(open(path,"rb").read()).hexdigest()[:8]
+    return f"assets/{f}?v={h}"
+page=_re.sub(r'(?<!https://ayobyantzen.com/)assets/([A-Za-z0-9_.\-]+\.(?:mp4|jpg|png|svg))',_bust,page)
 open("index.html","w").write(page)
 print("ok",len(page))
