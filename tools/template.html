@@ -159,6 +159,22 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
 .ftop nav a:hover{color:var(--green)}
 .fbot{display:flex;justify-content:space-between;padding-top:1.4rem;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
 
+
+/* custom cursor */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .25s}
+.cur-dot{width:.45rem;height:.45rem;margin:-.225rem 0 0 -.225rem;background:var(--green);box-shadow:0 0 .6rem var(--green)}
+.cur-ring{width:2.2rem;height:2.2rem;margin:-1.1rem 0 0 -1.1rem;border:1.5px solid rgba(138,226,52,.75);display:grid;place-items:center;
+  transition:opacity .25s,width .25s ease,height .25s ease,margin .25s ease,background .25s,border-color .25s}
+.cur-ring span{font-family:var(--mono);font-size:.55rem;letter-spacing:.15em;color:#0e1013;font-weight:700;opacity:0;transition:opacity .2s}
+.has-cursor .cur-dot,.has-cursor .cur-ring{opacity:1}
+.has-cursor .cur-dot.hide{opacity:0}
+.cur-ring.link{width:3.2rem;height:3.2rem;margin:-1.6rem 0 0 -1.6rem;border-color:var(--cyan);background:rgba(52,226,226,.08)}
+.cur-ring.view{width:4.6rem;height:4.6rem;margin:-2.3rem 0 0 -2.3rem;background:var(--green);border-color:var(--green)}
+.cur-ring.view span{opacity:1}
+.cur-ring::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px dashed rgba(138,226,52,.35);animation:spin 8s linear infinite;opacity:.8}
+.cur-ring.view::after,.cur-ring.link::after{opacity:0}
+@media (hover:hover) and (pointer:fine){.has-cursor,.has-cursor *{cursor:none!important}}
+
 /* lightbox */
 .lightbox{position:fixed;inset:0;background:rgba(5,6,8,.93);display:none;align-items:center;justify-content:center;z-index:60;cursor:zoom-out;padding:3vh 3vw}
 .lightbox.open{display:flex}
@@ -239,6 +255,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem}
   <div class="fbot"><span>2026 Ayob Yantzen</span><span>Hand-written HTML and CSS, no frameworks</span></div>
 </div></footer>
 
+<div class="cur-ring" aria-hidden="true"><span>VIEW</span></div><div class="cur-dot" aria-hidden="true"></div>
 <div class="lightbox" id="lb" role="dialog" aria-label="Enlarged view"><img alt=""><video muted loop playsinline controls></video></div>
 
 <script>
@@ -270,6 +287,28 @@ if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var dot=document.querySelector('.cur-dot'),ring=document.querySelector('.cur-ring'),root=document.documentElement;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var mx=-100,my=-100,rx=-100,ry=-100,shown=false;
+  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px)';
+    if(!shown){shown=true;rx=mx;ry=my;root.classList.add('has-cursor');}});
+  document.addEventListener('mouseleave',function(){root.classList.remove('has-cursor');shown=false;});
+  addEventListener('mousedown',function(){ring.classList.add('down');});
+  addEventListener('mouseup',function(){ring.classList.remove('down');});
+  document.addEventListener('mouseover',function(e){
+    var t=e.target;
+    var v=!!t.closest('.shot');ring.classList.toggle('view',v);dot.classList.toggle('hide',v);
+    ring.classList.toggle('link',!t.closest('.shot')&&!!t.closest('a,button,summary,.lightbox'));
+  });
+  (function loop(){
+    var k=still?1:.18;rx+=(mx-rx)*k;ry+=(my-ry)*k;
+    ring.style.transform='translate('+rx+'px,'+ry+'px)'+(ring.classList.contains('down')?' scale(.8)':'');
+    requestAnimationFrame(loop);
+  })();
+})();
 var hdr=document.querySelector('header.nav'),secs=['projects','skills','background'].map(function(id){return document.getElementById(id);}),navs=document.querySelectorAll('nav.main a');
 function onScroll(){
   hdr.classList.toggle('scrolled',scrollY>10);
